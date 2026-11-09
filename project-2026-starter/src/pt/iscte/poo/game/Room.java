@@ -6,6 +6,7 @@ import java.util.List;
 
 import objects.Baba;
 import objects.Dirt;
+import objects.SimpleObject;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
@@ -56,4 +57,15 @@ public class Room {
     public Baba getPlayer() {
         return player;
     }
+
+    public List<SimpleObject> getObjectAt (Point2D p) {
+        List<SimpleObject> ObjectsAt = new ArrayList<>();
+        for (ImageTile obj : objects) {
+            if(obj.getPosition().equals(p)&& obj instanceof SimpleObject) {
+                ObjectsAt.add((SimpleObject)obj);
+            }
+        }
+        return ObjectsAt;
+    }
+
 }
