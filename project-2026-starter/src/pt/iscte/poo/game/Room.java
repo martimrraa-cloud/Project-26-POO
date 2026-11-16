@@ -3,6 +3,7 @@ package pt.iscte.poo.game;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 import objects.Baba;
 import objects.Dirt;
@@ -66,6 +67,41 @@ public class Room {
             }
         }
         return ObjectsAt;
+    }
+
+    public Room readRoom2 (File f) {
+        try{
+            Scanner sc = new Scanner(f);
+            String[] tempSIze = sc.nextLine().split(",");
+            int mapSizeX=Integer.parseInt(tempSIze[0]);
+            int mapSizeY=Integer.parseInt(tempSIze[1]);
+            int counter = 1;
+            while(counter <= mapSizeY) {
+                for (int i = 0; i< mapSizeX; i++) {
+                    String linhaMapa =  sc.nextLine();
+                    char objetoMapa = linhaMapa.charAt(i);
+                    switch (objetoMapa) {
+                        case 'X':
+                            this.objects.add(new Wall(poit2d));
+                            break;
+                        case 'x':
+                            this.objects.add(new CrackedWall(point2d));
+                            break;
+                        case 'g':
+                            this.objects.add(new Grass(point2d));
+                            break;
+                        case 'H':
+                            this.objects.add(new Hole(point2d));
+                            break;
+                        case ' ':
+                            this.objects.add(new )
+
+                    }
+                }
+            }
+        }catch(Exception e){
+
+        }
     }
 
 }
