@@ -8,7 +8,7 @@ import pt.iscte.poo.utils.Point2D;
 import javax.lang.model.util.SimpleElementVisitor14;
 import java.util.List;
 
-public class Rock extends SimpleObject implements Movable {
+public class Rock extends MovableObject implements Pushable {
     public Rock(int x, int y, String name) {
         super(x, y, name);
     }
@@ -30,6 +30,10 @@ public class Rock extends SimpleObject implements Movable {
         if (canMove) {
             this.setPosition(position);
         }
+    }
+    @Override
+    public boolean push(Direction direction){
+        return true; // Não está certo!!!!!!!!!!
     }
 
     @Override

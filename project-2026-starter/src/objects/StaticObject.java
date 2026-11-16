@@ -1,19 +1,17 @@
 package objects;
 
-public abstract class StaticObject {
-    private int x;
-    private int y;
+public abstract class StaticObject extends SimpleObject {
 
-    public StaticObject(int x, int y) {
-        this.x = x;
-        this.y = y;
+
+    public StaticObject(int x, int y, String nome){
+        super(x,y,nome);
     }
-
-    public int getX() {
-        return x;
+    @Override
+    public boolean isTransposable() {
+        return false;  // não está certo
     }
-
-    public int getY() {
-        return y;
+    @Override
+    public int getLayer(){
+        return 0;  // não está certo
     }
 }

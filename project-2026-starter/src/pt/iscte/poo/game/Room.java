@@ -5,9 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import objects.Baba;
-import objects.Dirt;
-import objects.SimpleObject;
+import objects.*;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
@@ -47,8 +45,8 @@ public class Room {
             ImageTile dirt2 = new Dirt(new Point2D(10 - i, i));
             r.addObject(dirt2);
         }
-
-        Baba baba = new Baba(new Point2D(5, 5));
+        String nome = "Baba";
+        Baba baba = new Baba(new Point2D(5, 5), nome);
         r.addObject(baba);
 
         r.player = baba;
@@ -75,33 +73,41 @@ public class Room {
             String[] tempSIze = sc.nextLine().split(",");
             int mapSizeX=Integer.parseInt(tempSIze[0]);
             int mapSizeY=Integer.parseInt(tempSIze[1]);
-            int counter = 1;
-            while(counter <= mapSizeY) {
-                for (int i = 0; i< mapSizeX; i++) {
+            int y = 0;
+            while(y <= mapSizeY) {
+                for (int x = 0; x< mapSizeX; x++) {
+                    Point2D point = new Point2D(x,y);
                     String linhaMapa =  sc.nextLine();
-                    char objetoMapa = linhaMapa.charAt(i);
+                    char objetoMapa = linhaMapa.charAt(x);
                     switch (objetoMapa) {
                         case 'X':
-                            this.objects.add(new Wall(poit2d));
+                            String Wall = "X";
+                            this.objects.add(new Wall(point.getX(), point.getY(), Wall));
                             break;
                         case 'x':
-                            this.objects.add(new CrackedWall(point2d));
+                            String crackedWall = "x";
+                            this.objects.add(new CrackedWall(point.getX(), point.getY(),crackedWall));
                             break;
                         case 'g':
-                            this.objects.add(new Grass(point2d));
+                            String grass = "g";
+                            this.objects.add(new Grass(point.getX(), point.getY(),grass ));
                             break;
                         case 'H':
-                            this.objects.add(new Hole(point2d));
+                            String Hole = "H";
+                            this.objects.add(new Hole(point.getX(), point.getY(),Hole ));
                             break;
                         case ' ':
-                            this.objects.add(new )
+                            break;
 
                     }
                 }
+                y++;
             }
+            sc.close();
         }catch(Exception e){
-
+            System.out.println("Erro ao ler o ficheiro: " + e.getMessage());
         }
+        return null;
     }
 
 }

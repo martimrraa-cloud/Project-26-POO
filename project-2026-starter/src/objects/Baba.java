@@ -6,12 +6,13 @@ import pt.iscte.poo.utils.Point2D;
 
 import java.util.Random;
 
-public class Baba implements ImageTile {
+public class Baba extends MovableObject implements ImageTile {
 
     private Point2D position;
     private String direction = "r";
 
-    public Baba(Point2D position) {
+    public Baba(Point2D position, String nome) {
+        super(position.getX(), position.getY(), nome);
         this.position = position;
     }
 
@@ -33,5 +34,9 @@ public class Baba implements ImageTile {
     public void move(Direction d) {
         Random rand = new Random();
         position = new Point2D(rand.nextInt(10), rand.nextInt(10));
+    }
+    @Override
+    public boolean isTransposable() {
+        return false;
     }
 }
