@@ -1,5 +1,9 @@
 package objects;
 
+import pt.iscte.poo.game.EntityElement;
+import pt.iscte.poo.game.GameEngine;
+import pt.iscte.poo.game.Room;
+import pt.iscte.poo.game.Rules;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
@@ -27,6 +31,15 @@ public abstract class SimpleObject implements ImageTile {
         this.position = position;
     }
 
+    public EntityElement getEntityElement() {
+        return null;
+    }
+// protected define nivel de acesso ao metodo, permite que classes no mesmo pacote e todas as suclasses que herdam dela acesso ao metodo
+// sugestão de AI
+    protected boolean hasRule(Rules rule) {
+        Room room = GameEngine.getInstance().getCurrentRoom();
+        return
+    }
     public abstract boolean isTransposable();
 
 }
