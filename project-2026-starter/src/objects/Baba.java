@@ -13,7 +13,7 @@ public class Baba extends MovableObject implements ImageTile {
 
 
     private Direction direction;
-
+    private boolean alive = true;
     public Baba(Point2D position, String nome,Direction direction) {
         super(position.getX(), position.getY(), nome);
         this.direction = direction;
@@ -36,7 +36,12 @@ public class Baba extends MovableObject implements ImageTile {
                 return "baba-r";
         }
     }
-
+    public boolean alive() {
+        return alive;
+    }
+    public void dead() {
+        this.alive = false;
+    }
 
     @Override
     public int getLayer() {
@@ -50,23 +55,29 @@ public class Baba extends MovableObject implements ImageTile {
         List<SimpleObject> pointObjects = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
         boolean canMove = true;
         for(SimpleObject obj1 : pointObjects){
-            if(!obj1.isTransposable()){
-                if(obj1 instanceof Pushable){
+            if(!obj1.isTransposable()) {
+                if (obj1 instanceof Pushable) {
                     Pushable pushable = (Pushable) obj1; // fazer a truncagem para transformar obj1 em pushable
-                    if(!pushable.push(d)){ // se não avançar é porque bateu numa parede
+                    if (!pushable.push(d)) { // se não avançar é porque bateu numa parede
                         canMove = false;
                         break;
                     }
+                } else {
+                    canMove = false;
+                    break;
                 }
-                canMove = false;
-                break;
             }
         }
         if(canMove){
             super.setPosition(nextPosition);
+            List<SimpleObject> actualPos = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
+            for(SimpleObject xobj : actualPos){
+                if(xobj instanceof Collidable){
+                    Collidable danger = (Collidable) xobj;
+                    danger.onCollision(this); // this refere-se ao Baba
+                }
+            }
         }
-
-
     }
     @Override
     public boolean isTransposable() {

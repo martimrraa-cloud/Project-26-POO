@@ -2,9 +2,12 @@ package pt.iscte.poo.game;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.util.List;
 
 import objects.Baba;
+import objects.Bomb;
 import pt.iscte.poo.gui.ImageGUI;
+import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
 import pt.iscte.poo.utils.Direction;
@@ -18,17 +21,17 @@ public class GameEngine implements Observer {
     private int lastTickProcessed = 0;
     private int plays = 0;
 
-//    public void updateStatus(){
-//        if(currentRoom != null){
-//            String level = currentRoom.getName().replace(".txt","");
-//            String message = "Nível: " + level + " | Jogadas: " + jogadas;
-//            ImageGUI.getInstance().setStatusMessage(message);
-//        }
-//    }
+    public void updateStatus(){
+        if(currentRoom != null){
+            String level = currentRoom.getName().replace(".txt","");
+            String message = "Nível: " + level + " | Jogadas: " + plays;
+            ImageGUI.getInstance().setStatusMessage(message);
+        }
+    }
 
     private GameEngine() {
         currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/room0.txt"));
-//        updateStatus();
+        updateStatus();
         updateGUI();
     }
 
@@ -44,10 +47,13 @@ public class GameEngine implements Observer {
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k);
-                getPlayer().move(d);
-                plays++;
-//                updateStatus();
-                updateGUI();
+                Baba player = getPlayer();
+                if (player != null && player.alive()) {
+                    player.move(d);
+                    plays++;
+                    updateStatus();
+                    updateGUI();
+                }
             }
         }
         int t = ImageGUI.getInstance().getTicks();
@@ -59,7 +65,17 @@ public class GameEngine implements Observer {
 
     private void processTick() {
         lastTickProcessed++;
+        if (currentRoom != null) {
+            List<ImageTile> objects = currentRoom.getObjects();
+            for (ImageTile obj : objects) {
+                if (obj instanceof Bomb) {
+                    Bomb bomb = (Bomb) obj;
+                    bomb.tick(); // reduz o contador
+                }
+            }
+        }
     }
+
 
     public void updateGUI() {
         if (currentRoom != null) {

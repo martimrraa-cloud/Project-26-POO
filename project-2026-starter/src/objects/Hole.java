@@ -1,6 +1,11 @@
 package objects;
 
+import pt.iscte.poo.game.GameEngine;
+
+import java.util.Objects;
+
 public class Hole extends StaticObject implements Collidable{
+    private boolean isClosed = false;
     public Hole(int x, int y, String nome){
         super(x,y,nome);
     }
@@ -16,10 +21,14 @@ public class Hole extends StaticObject implements Collidable{
     @Override
     public void onCollision(SimpleObject object){
         if(object instanceof Box){
-            //tapar buraco
+            this.isClosed = true;
+            GameEngine.getInstance().getCurrentRoom().removeObject(object);
         }
         if(object instanceof Baba){
-            // Baba morre
+            Baba player = (Baba) object;
+            player.dead();
+            GameEngine.getInstance().getCurrentRoom().removeObject(object);
+            System.out.println("Game Over. O Baba caiu no buraco.");
         }
     }
 }

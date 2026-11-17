@@ -19,10 +19,11 @@ public class Box extends MovableObject implements Pushable {
     }
     @Override
     public boolean isTransposable(){
-        return true;
+        return false;
     }
     @Override
     public int getLayer(){
         return 2; // acima do chão
     }
+
 }

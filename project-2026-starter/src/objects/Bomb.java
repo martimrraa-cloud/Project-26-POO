@@ -1,5 +1,6 @@
 package objects;
 
+import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
@@ -33,5 +34,19 @@ public class Bomb extends MovableObject implements Pushable{
     @Override
     public int getLayer(){
         return 2; // acima do chão
+    }
+    public void tick(){
+        if(isLit){
+            ticketsToExplode--;
+            if (ticketsToExplode <= 0){
+                explode();
+            }
+        }
+    }
+    private void explode(){
+        System.out.println("A BOMBA explodiu " + getPosition() + " explodiu!");
+        // ir buscar os objetos à volta para os destruir
+        GameEngine.getInstance().getCurrentRoom().removeObject(this);
+        // e remover bomba da sala!
     }
 }
