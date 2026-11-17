@@ -1,30 +1,42 @@
 package objects;
 
+import pt.iscte.poo.game.GameEngine;
+import pt.iscte.poo.game.Room;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
+import java.util.List;
 import java.util.Random;
 
 public class Baba extends MovableObject implements ImageTile {
 
-    private Point2D position;
-    private String direction = "r";
 
-    public Baba(Point2D position, String nome) {
+    private Direction direction;
+
+    public Baba(Point2D position, String nome,Direction direction) {
         super(position.getX(), position.getY(), nome);
-        this.position = position;
+        this.direction = direction;
     }
 
     @Override
     public String getName() {
-        return "baba-" + direction;
+        if (this.direction == null) {
+            return "baba-r";
+        }
+
+        switch (this.direction) {
+            case UP:
+                return "baba-u";
+            case DOWN:
+                return "baba-d";
+            case LEFT:
+                return "baba-l";
+            default:
+                return "baba-r";
+        }
     }
 
-    @Override
-    public Point2D getPosition() {
-        return position;
-    }
 
     @Override
     public int getLayer() {
@@ -32,8 +44,22 @@ public class Baba extends MovableObject implements ImageTile {
     }
 
     public void move(Direction d) {
-        Random rand = new Random();
-        position = new Point2D(rand.nextInt(10), rand.nextInt(10));
+        this.direction = d;
+        Point2D nextPosition = super.getPosition().plus(d.asVector());
+
+        List<SimpleObject> pointObjects = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
+        boolean canMove = true;
+        for(SimpleObject obj1 : pointObjects){
+            if(!obj1.isTransposable()){
+                canMove = false;
+                break;
+            }
+        }
+        if(canMove){
+            super.setPosition(nextPosition);
+        }
+
+
     }
     @Override
     public boolean isTransposable() {
