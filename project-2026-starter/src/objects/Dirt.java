@@ -23,6 +23,6 @@ public class Dirt implements ImageTile {
 
     @Override
     public int getLayer() {
-        return 5;
+        return 0;
     }
 }

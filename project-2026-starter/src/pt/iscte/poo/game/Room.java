@@ -75,32 +75,21 @@ public class Room {
             String[] tempSIze = sc.nextLine().split(",");
             int mapSizeX = Integer.parseInt(tempSIze[0]);
             int mapSizeY = Integer.parseInt(tempSIze[1]);
+            for (int dy = 0; dy < mapSizeY; dy++) {
+                for (int dx = 0; dx < mapSizeX; dx++) {
+                    rooms.addObject(new Dirt(new Point2D(dx, dy)));
+                }
+            }
             int y = 0;
             while (y < mapSizeY) {
                 String linhaMapa = sc.nextLine();
                 for (int x = 0; x < mapSizeX; x++) {
                     Point2D point = new Point2D(x, y);
                     char objetoMapa = linhaMapa.charAt(x);
-                    switch (objetoMapa) {
-                        case 'X':
-                            String Wall = "wall";
-                            rooms.addObject(new Wall(point.getX(), point.getY(), Wall));
-                            break;
-                        case 'x':
-                            String crackedWall = "cracked-wall";
-                            rooms.addObject(new CrackedWall(point.getX(), point.getY(), crackedWall));
-                            break;
-                        case 'g':
-                            String grass = "grass";
-                            rooms.addObject(new Grass(point.getX(), point.getY(), grass));
-                            break;
-                        case 'H':
-                            String Hole = "hole";
-                            rooms.addObject(new Hole(point.getX(), point.getY(), Hole));
-                            break;
-                        case ' ':
-                            break;
 
+                    MapElement tipeElement = MapElement.forSymbol(objetoMapa);
+                    if (tipeElement != null) {
+                        rooms.addObject(tipeElement.create(point));
                     }
                 }
                 y++;
