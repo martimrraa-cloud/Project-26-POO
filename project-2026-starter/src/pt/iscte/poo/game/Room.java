@@ -134,22 +134,27 @@ public class Room {
                     case "rock":
                         rooms.addObject(new Rock(px, py, "rock"));
                         break;
-//                    case "flag":
-//                        rooms.addObject(new Flag(px,py, "Flag"));
-//                        break;
-//                    case "bomb":
-//                        rooms.addObject(new Bomb(px,py, "Bomb"));
-//                        break;
-
-//                    case "Wordis":
-//                        rooms.addObject(new WordIs(point, "WordBaba"));
-//                        break;
-//                    case "WordBox":
-//                        rooms.addObject(new WordBox(point, "WordIs"));
-//                        break;
-//                    case "WordMove":
-//                        rooms.addObject(new WordMove(point, "WordWin"));
-//                        break;
+                    case "flag":
+                        rooms.addObject(new Flag(px,py, "flag"));
+                        break;
+                    case "bomb":
+                        rooms.addObject(new Bomb(px,py, "bomb"));
+                        break;
+                    case "word-is":
+                        rooms.addObject(new WordIs(px,py, "wordBaba"));
+                        break;
+                    case "word-box":
+                        rooms.addObject(new WordBox(px,py, "wordBox"));
+                        break;
+                    case "word-move":
+                        rooms.addObject(new WordMove(px,py, "wordMove"));
+                      break;
+                    case "word-stop":
+                        rooms.addObject(new WordMove(px,py, "wordStop"));
+                        break;
+                    case "word-win":
+                        rooms.addObject(new WordMove(px,py, "wordWin"));
+                        break;
                 }
             }
                 sc.close();

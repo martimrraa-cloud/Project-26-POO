@@ -51,6 +51,13 @@ public class Baba extends MovableObject implements ImageTile {
         boolean canMove = true;
         for(SimpleObject obj1 : pointObjects){
             if(!obj1.isTransposable()){
+                if(obj1 instanceof Pushable){
+                    Pushable pushable = (Pushable) obj1; // fazer a truncagem para transformar obj1 em pushable
+                    if(!pushable.push(d)){ // se não avançar é porque bateu numa parede
+                        canMove = false;
+                        break;
+                    }
+                }
                 canMove = false;
                 break;
             }

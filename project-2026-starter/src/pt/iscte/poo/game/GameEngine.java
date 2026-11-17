@@ -16,9 +16,19 @@ public class GameEngine implements Observer {
 
     private Room currentRoom;
     private int lastTickProcessed = 0;
+    private int plays = 0;
+
+//    public void updateStatus(){
+//        if(currentRoom != null){
+//            String level = currentRoom.getName().replace(".txt","");
+//            String message = "Nível: " + level + " | Jogadas: " + jogadas;
+//            ImageGUI.getInstance().setStatusMessage(message);
+//        }
+//    }
 
     private GameEngine() {
         currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/room0.txt"));
+//        updateStatus();
         updateGUI();
     }
 
@@ -35,6 +45,8 @@ public class GameEngine implements Observer {
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k);
                 getPlayer().move(d);
+                plays++;
+//                updateStatus();
                 updateGUI();
             }
         }
