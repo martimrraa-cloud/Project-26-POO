@@ -1,6 +1,7 @@
 package objects;
 
 import pt.iscte.poo.utils.Direction;
+import pt.iscte.poo.utils.Point2D;
 
 public class Box extends MovableObject implements Pushable {
     public Box(int x, int y, String nome){
@@ -8,18 +9,20 @@ public class Box extends MovableObject implements Pushable {
     }
     @Override
     public boolean push(Direction direction){
-        return true; // Não está certooooooo!!!!!!!!
+        this.move(direction); // poderá sofrer alterações
+        return true;
     }
     @Override
     public void move(Direction direction){
-        // Não está certooooooo!!!!!!!!
+        Point2D newPos = super.getPosition().plus(direction.asVector());
+        super.setPosition(newPos);
     }
     @Override
     public boolean isTransposable(){
-        return true; // Não está certooooooo!!!!!!!!
+        return true;
     }
     @Override
     public int getLayer(){
-        return 0; // Não está certooooooo!!!!!!!!
+        return 2; // acima do chão
     }
 }

@@ -9,10 +9,10 @@ public class Wall extends StaticObject {
 
     @Override
     public boolean isTransposable() {
-        return false;  // não está certo
+        return false;
     }
     @Override
     public int getLayer(){
-        return 0;  // não está certo
+        return 1;
     }
 }

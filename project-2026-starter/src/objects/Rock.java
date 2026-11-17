@@ -33,18 +33,17 @@ public class Rock extends MovableObject implements Pushable {
     }
     @Override
     public boolean push(Direction direction){
-        return true; // Não está certo!!!!!!!!!!
+        this.move(direction);
+        return true;
     }
 
     @Override
     public int getLayer() {
-        //Nao está certo
-        return 0;
+        return 2;
     }
 
     @Override
     public boolean isTransposable() {
-        //Nao está certo
         return false;
     }
 }

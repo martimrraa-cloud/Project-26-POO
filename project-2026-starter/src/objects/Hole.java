@@ -7,7 +7,11 @@ public class Hole extends StaticObject implements Collidable{
 
     @Override
     public boolean isTransposable() {
-        return super.isTransposable();
+        return true;
+    }
+    @Override
+    public int getLayer() {
+        return 1; // Acima da terra
     }
     @Override
     public void onCollision(SimpleObject object){
@@ -15,7 +19,7 @@ public class Hole extends StaticObject implements Collidable{
             //tapar buraco
         }
         if(object instanceof Baba){
-
+            // Baba morre
         }
     }
 }
