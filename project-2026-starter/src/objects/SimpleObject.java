@@ -38,7 +38,7 @@ public abstract class SimpleObject implements ImageTile {
 // sugestão de AI
     protected boolean hasRule(Rules rule) {
         Room room = GameEngine.getInstance().getCurrentRoom();
-        return
+        return room != null && room.hasRule(this.getEntityElement(), rule);
     }
     public abstract boolean isTransposable();
 
