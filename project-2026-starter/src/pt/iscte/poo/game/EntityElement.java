@@ -25,6 +25,12 @@ public enum EntityElement {
             return new Baba(point, nomeImagem, direcao);
         }
     },
+    PORTAL("portal") {
+        @Override
+        public ImageTile create(String[] data) {
+            return new Portal(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "portal");
+        }
+    },
     BOX("box") {
         @Override
         public ImageTile create(String[] data) {
@@ -49,31 +55,31 @@ public enum EntityElement {
             return new Bomb(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "bomb");
         }
     },
-    WORD_IS("word-is") {
+    WORD_IS("wordIs") {
         @Override
         public ImageTile create(String[] data) {
             return new WordIs(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-is");
         }
     },
-    WORD_BOX("word-box") {
+    WORD_BOX("wordBox") {
         @Override
         public ImageTile create(String[] data) {
             return new WordBox(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-box");
         }
     },
-    WORD_MOVE("word-move") {
+    WORD_MOVE("wordMove") {
         @Override
         public ImageTile create(String[] data) {
             return new WordMove(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-move");
         }
     },
-    WORD_STOP("word-stop") {
+    WORD_STOP("wordStop") {
         @Override
         public ImageTile create(String[] data) {
             return new WordStop(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-stop"); // Corrigido!
         }
     },
-    WORD_WIN("word-win") {
+    WORD_WIN("wordWin") {
         @Override
         public ImageTile create(String[] data) {
             return new WordWin(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-win"); // Corrigido!

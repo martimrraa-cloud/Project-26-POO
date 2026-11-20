@@ -21,9 +21,9 @@ public class GameEngine implements Observer {
     private int lastTickProcessed = 0;
     private int plays = 0;
 
-    public void updateStatus(){
-        if(currentRoom != null){
-            String level = currentRoom.getName().replace(".txt","");
+    public void updateStatus() {
+        if (currentRoom != null) {
+            String level = currentRoom.getName().replace(".txt", "");
             String message = "Nível: " + level + " | Jogadas: " + plays;
             ImageGUI.getInstance().setStatusMessage(message);
         }
@@ -35,27 +35,31 @@ public class GameEngine implements Observer {
         updateGUI();
     }
 
-	public static GameEngine getInstance() {
-		return INSTANCE;
-	}
+    public static GameEngine getInstance() {
+        return INSTANCE;
+    }
 
     @Override
     public void update(Observed source) {
 
         if (ImageGUI.getInstance().wasKeyPressed()) {
-            int k = ImageGUI.getInstance().keyPressed();
+            int k = ImageGUI.getInstance().keyPressed(); // carregou em alguma tecla
 
-            if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
+            if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) { // devolve o codigo numerico
                 Direction d = Direction.directionFor(k);
                 Baba player = getPlayer();
                 if (player != null && player.alive()) {
                     player.move(d);
+                    currentRoom.updateRules();
                     plays++;
                     updateStatus();
                     updateGUI();
                 }
+                } else if (k == KeyEvent.VK_R) { // verifica se a tecla r foi usada
+                    restartLevel();
+                }
             }
-        }
+
         int t = ImageGUI.getInstance().getTicks();
         while (lastTickProcessed < t) {
             processTick();
@@ -91,5 +95,15 @@ public class GameEngine implements Observer {
 
     public Room getCurrentRoom() {
         return currentRoom;
+    }
+
+    public void restartLevel() {
+        if (currentRoom != null) {
+            currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/" + currentRoom.getName()));
+            currentRoom.updateRules();
+            plays = 0;
+            updateStatus();
+            updateGUI();
+        }
     }
 }

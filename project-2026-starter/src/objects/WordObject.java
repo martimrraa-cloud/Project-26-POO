@@ -1,6 +1,10 @@
 package objects;
 
+import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.utils.Direction;
+import pt.iscte.poo.utils.Point2D;
+
+import java.util.List;
 
 public class WordObject extends SimpleObject implements Pushable{
 
@@ -18,6 +22,20 @@ public class WordObject extends SimpleObject implements Pushable{
     }
     @Override
     public boolean push (Direction direction) {
-       return false; // Nao está certo
+        Point2D nextPos = super.getPosition().plus(direction.asVector());
+        List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
+        for (SimpleObject obj : objAtNext) {
+            if (!obj.isTransposable()) {
+                if (obj instanceof Pushable) {
+                    if (!((Pushable) obj).push(direction)) {
+                        return false; // O objeto à frente bateu numa parede
+                    }
+                } else {
+                    return false; // Bateu numa parede ou obstáculo fixo
+                }
+            }
+    }
+        super.setPosition(nextPos);
+        return true;
     }
 }

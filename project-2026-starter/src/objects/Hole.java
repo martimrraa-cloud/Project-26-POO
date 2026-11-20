@@ -20,9 +20,13 @@ public class Hole extends StaticObject implements Collidable{
     }
     @Override
     public void onCollision(SimpleObject object){
+        if (isClosed) {
+            return; // se ja esta tapado, não faz nada
+        }
         if(object instanceof Box){
             this.isClosed = true;
-            GameEngine.getInstance().getCurrentRoom().removeObject(object);
+            GameEngine.getInstance().getCurrentRoom().removeObject(object); // remove a caixa
+            GameEngine.getInstance().getCurrentRoom().removeObject(this);   // remove o buraco
         }
         if(object instanceof Baba){
             Baba player = (Baba) object;
