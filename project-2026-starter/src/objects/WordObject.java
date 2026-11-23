@@ -25,6 +25,9 @@ public class WordObject extends SimpleObject implements Pushable{
         Point2D nextPos = super.getPosition().plus(direction.asVector());
         List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
         for (SimpleObject obj : objAtNext) {
+            if (obj instanceof WordObject) {
+                return false;
+            }
             if (!obj.isTransposable()) {
                 if (obj instanceof Pushable) {
                     if (!((Pushable) obj).push(direction)) {

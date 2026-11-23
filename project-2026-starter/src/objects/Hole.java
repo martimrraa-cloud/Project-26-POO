@@ -27,6 +27,7 @@ public class Hole extends StaticObject implements Collidable{
             this.isClosed = true;
             GameEngine.getInstance().getCurrentRoom().removeObject(object); // remove a caixa
             GameEngine.getInstance().getCurrentRoom().removeObject(this);   // remove o buraco
+            GameEngine.getInstance().getCurrentRoom().addObject(new Box_in_hole(getPosition().getX(),getPosition().getY(), "box-in-hole")); // adiciona o gif da caixa no buraco
         }
         if(object instanceof Baba){
             Baba player = (Baba) object;

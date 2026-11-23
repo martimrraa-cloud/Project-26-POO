@@ -25,6 +25,11 @@ bomb,8,10
 box,15,11
 box,11,14
 flag,20,4
+portal,7,3
+portal,17,5
 wordBox,2,12
 wordIs,3,12
 wordStop,4,12
+wordFlag,9,11
+wordIs,11,11
+wordWin,13,12

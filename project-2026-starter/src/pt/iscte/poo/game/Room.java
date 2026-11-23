@@ -19,7 +19,7 @@ public class Room {
     private List<ImageTile> objects;
     private String roomName;
     private Baba player;
-    private Map<EntityElement, Set<Rules>> activeRules = new HashMap<>();
+    private Map<EntityElement, Rules> activeRules = new HashMap<>();
 //Mapa que permite guardar as regras e associas uma chave EntityElement a um valor Rules
     public Room() {
         objects = new ArrayList<>();
@@ -146,15 +146,20 @@ public class Room {
         }
 
         if (propObj != null && subObj != null) {
-            activeRules.computeIfAbsent(subObj.getEntityElement(), k -> new HashSet<>())
-                    .add(propObj.getRules());
+            EntityElement element = subObj.getEntityElement();
+            Rules newRules = propObj.getRules();
+
+
+            if (activeRules.containsKey(element) && activeRules.get(element) != newRules){
+                GameEngine.getInstance().restartLevel();
+                return;
+            }
+            activeRules.put(element,newRules);
         }
     }
 
     public boolean hasRule(EntityElement type, Rules property) {
-        if (type == null) return false;
-        Set<Rules> props = activeRules.get(type);
-        return props != null && props.contains(property);
+       return type != null && activeRules.get(type) == property;
     }
 //Apaga as regras ja existentes e adiciona novas
     public void updateRules(){
@@ -168,4 +173,13 @@ public class Room {
             }
         }
     }
+    public boolean isWin(){
+        if (player == null) return false;
+        for (SimpleObject obj : getObjectAt(player.getPosition())) {
+            if (obj.hasRule(Rules.WIN)) {
+                return true;
+            }
+        }
+        return false;
+        }
 }

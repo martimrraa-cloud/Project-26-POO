@@ -56,29 +56,24 @@ public class Baba extends MovableObject implements ImageTile {
         Point2D nextPosition = super.getPosition().plus(d.asVector());
 
         List<SimpleObject> pointObjects = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
-        boolean canMove = true;
         for(SimpleObject obj1 : pointObjects){
             if(!obj1.isTransposable()) {
                 if (obj1 instanceof Pushable) {
-                    Pushable pushable = (Pushable) obj1; // fazer a truncagem para transformar obj1 em pushable
-                    if (!pushable.push(d)) { // se não avançar é porque bateu numa parede
-                        canMove = false;
-                        break;
+                    if (!((Pushable) obj1).push(direction)) { // se não avançar é porque bateu numa parede
+                        return;
                     }
                 } else {
-                    canMove = false;
-                    break;
+                    return;
                 }
             }
         }
-        if(canMove){
+        // se o caminho estiver livre ou conseguiu empurrar
             super.setPosition(nextPosition);
             List<SimpleObject> actualPos = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
             for(SimpleObject xobj : actualPos){
                 if(xobj instanceof Collidable){
                     Collidable danger = (Collidable) xobj;
                     danger.onCollision(this); // this refere-se ao Baba
-                }
             }
         }
     }

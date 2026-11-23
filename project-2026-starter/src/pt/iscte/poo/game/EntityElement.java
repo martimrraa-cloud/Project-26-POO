@@ -84,6 +84,12 @@ public enum EntityElement {
         public ImageTile create(String[] data) {
             return new WordWin(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-win"); // Corrigido!
         }
+    },
+    WORD_FLAG("wordFlag"){
+        @Override
+        public ImageTile create(String[] data) {
+            return new WordFlag(Integer.parseInt(data[1]), Integer.parseInt(data[2]),"word-flag");
+        }
     };
 
 

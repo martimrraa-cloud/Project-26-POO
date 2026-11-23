@@ -20,6 +20,8 @@ public class GameEngine implements Observer {
     private Room currentRoom;
     private int lastTickProcessed = 0;
     private int plays = 0;
+    private int currentLevel = 0;
+    private boolean gameEnd = false;
 
     public void updateStatus() {
         if (currentRoom != null) {
@@ -31,6 +33,7 @@ public class GameEngine implements Observer {
 
     private GameEngine() {
         currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/room0.txt"));
+        currentRoom.updateRules();
         updateStatus();
         updateGUI();
     }
@@ -54,7 +57,11 @@ public class GameEngine implements Observer {
                     plays++;
                     updateStatus();
                     updateGUI();
+                    if(currentRoom.isWin()){
+                        nextLevel();
+                    }
                 }
+
                 } else if (k == KeyEvent.VK_R) { // verifica se a tecla r foi usada
                     restartLevel();
                 }
@@ -106,4 +113,23 @@ public class GameEngine implements Observer {
             updateGUI();
         }
     }
+    public void nextLevel(){
+        currentLevel++;
+        File nextFile = new File((ROOMS_DIRECTORY +"/room"+ currentLevel+ ".txt"));
+        if(!nextFile.exists()){
+            gameEnd = true;
+            ImageGUI.getInstance().setStatusMessage(("Vitoria, Ganhaste és um campeão!!!!!!!!!!!!!!!111111111111111"));
+            return;
+        }
+        ImageGUI.getInstance().clearImages();
+        // ler o ficheiro
+        currentRoom = Room.readRoom2(nextFile);
+        currentRoom.updateRules();
+        plays = 0;
+        // desenhear os novos objts
+        updateStatus();
+        updateGUI();
+        ImageGUI.getInstance().update();
+    }
+
 }

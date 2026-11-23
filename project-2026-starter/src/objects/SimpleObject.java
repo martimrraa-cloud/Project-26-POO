@@ -36,9 +36,10 @@ public abstract class SimpleObject implements ImageTile {
     }
 // protected define nivel de acesso ao metodo, permite que classes no mesmo pacote e todas as suclasses que herdam dela acesso ao metodo
 // sugestão de AI
-    protected boolean hasRule(Rules rule) {
-        Room room = GameEngine.getInstance().getCurrentRoom();
-        return room != null && room.hasRule(this.getEntityElement(), rule);
+    public boolean hasRule(Rules rule) {
+        EntityElement type = getEntityElement();
+        if (type == null) return false;
+        return GameEngine.getInstance().getCurrentRoom().hasRule(type, rule);
     }
     public abstract boolean isTransposable();
 
