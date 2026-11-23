@@ -1,8 +1,11 @@
 package objects;
 
 import pt.iscte.poo.game.GameEngine;
+import pt.iscte.poo.game.Room;
 import pt.iscte.poo.gui.ImageTile;
+import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
+import pt.iscte.poo.utils.Vector2D;
 
 import java.util.List;
 
@@ -28,6 +31,22 @@ public class Portal extends StaticObject implements Collidable{
                 if(!xobj.isTransposable()){
                     return; // teletransporte bloqueado
                 }
+            }
+            if(!(obj instanceof Baba)) {
+               Room room = GameEngine.getInstance().getCurrentRoom(); // Direction.LEFT.asVector()).getX(),obj.getPosition().plus(Direction.LEFT.asVector()).getY()))
+               List<SimpleObject> objLeft = room.getObjectAt(finalPos.plus(room.getPlayer().getDirection().asVector()));
+               boolean canGo = true;
+               for (SimpleObject objtemp : objLeft){
+                   if(objtemp instanceof StaticObject){
+                       canGo = false;
+                   }
+               }
+
+                if(canGo){
+                    obj.setPosition(finalPos.plus(room.getPlayer().getDirection().asVector()));
+                    return;
+                }
+
             }
             obj.setPosition(finalPos);
         }

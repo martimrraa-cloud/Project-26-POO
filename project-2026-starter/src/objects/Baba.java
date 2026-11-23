@@ -36,6 +36,9 @@ public class Baba extends MovableObject implements ImageTile {
                 return "baba-r";
         }
     }
+    public Direction getDirection(){
+        return direction;
+    }
     public boolean alive() {
         return alive;
     }
