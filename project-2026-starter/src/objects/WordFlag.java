@@ -8,7 +8,7 @@ public class WordFlag extends WordObject implements SubjectObject {
     }
 
     @Override
-    public EntityElement getEntityElement() {
+        public EntityElement getEntityElement() {
         return EntityElement.FLAG;
     }
 }

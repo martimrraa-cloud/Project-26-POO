@@ -1,10 +1,14 @@
 package objects;
 
 import pt.iscte.poo.game.GameEngine;
+import pt.iscte.poo.game.Room;
+import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-public class Bomb extends MovableObject implements Pushable{
+import java.util.List;
+
+public class Bomb extends MovableObject implements Pushable,Collidable {
     private int ticketsToExplode;
     private boolean isLit;
 
@@ -15,18 +19,35 @@ public class Bomb extends MovableObject implements Pushable{
     }
     public Bomb(int x, int y, String nome){
         super(x, y, nome);
-        this.ticketsToExplode = 5; //rebenta depois de 5 jogads
+        this.ticketsToExplode = 10; //rebenta depois de 5 jogads
         this.isLit = false; // comeca apagado
     }
     @Override
     public void move(Direction direct){
         Point2D position = this.getPosition().plus(direct.asVector());
+        super.setPosition(position);
 
     }
     @Override
     public boolean push(Direction direction){
-        return false;// mudar isto!
-    }
+        this.onCollision(this);
+
+        Point2D nextPos = super.getPosition().plus((direction.asVector()));
+        List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
+        for(SimpleObject obj : objAtNext){
+            if(!obj.isTransposable()){ // verifica se é transponível
+                if(obj instanceof Pushable){ // é empurravel
+                    if(!((Pushable) obj).push(direction)){ // efeito cadeia nos objs empurraveis
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+            }
+        }
+        this.move(direction);
+        return true;
+         }
     @Override
     public boolean isTransposable(){
         return false;
@@ -44,9 +65,34 @@ public class Bomb extends MovableObject implements Pushable{
         }
     }
     private void explode(){
-        System.out.println("A BOMBA explodiu " + getPosition() + " explodiu!");
-        // ir buscar os objetos à volta para os destruir
-        GameEngine.getInstance().getCurrentRoom().removeObject(this);
-        // e remover bomba da sala!
+        Room room = GameEngine.getInstance().getCurrentRoom();
+        List<Point2D> areaExplode = getPosition().getNeighbourhoodPoints();
+        areaExplode.add(getPosition());
+
+        for(Point2D pointTemp : areaExplode){
+            List<SimpleObject> tempObj = room.getObjectAt(pointTemp);
+            for(SimpleObject obj : tempObj){
+                if (obj instanceof CrackedWall || obj instanceof Box || obj instanceof Rock) {
+                    room.removeObject(obj);
+                }
+                 if(obj instanceof Wall){
+                    room.removeObject(obj);
+                    room.addObject(new CrackedWall(pointTemp.getX(),pointTemp.getY(), "cracked-wall"));
+                }
+                 if (obj instanceof Baba){
+                    GameEngine.getInstance().getPlayer().dead();
+                }
+
+            }
+        }
+        room.removeObject(this);
+        GameEngine.getInstance().updateGUI();
     }
+
+    @Override
+    public void onCollision(SimpleObject object) {
+        this.isLit = true;
+    }
+
+
 }

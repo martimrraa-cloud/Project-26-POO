@@ -34,9 +34,9 @@ public class Portal extends StaticObject implements Collidable{
             }
             if(!(obj instanceof Baba)) {
                Room room = GameEngine.getInstance().getCurrentRoom(); // Direction.LEFT.asVector()).getX(),obj.getPosition().plus(Direction.LEFT.asVector()).getY()))
-               List<SimpleObject> objLeft = room.getObjectAt(finalPos.plus(room.getPlayer().getDirection().asVector()));
+               List<SimpleObject> objInDirection = room.getObjectAt(finalPos.plus(room.getPlayer().getDirection().asVector()));
                boolean canGo = true;
-               for (SimpleObject objtemp : objLeft){
+               for (SimpleObject objtemp : objInDirection){
                    if(objtemp instanceof StaticObject){
                        canGo = false;
                    }

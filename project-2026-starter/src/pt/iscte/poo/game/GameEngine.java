@@ -2,6 +2,7 @@ package pt.iscte.poo.game;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 import objects.Baba;
@@ -57,36 +58,40 @@ public class GameEngine implements Observer {
                     plays++;
                     updateStatus();
                     updateGUI();
-                    if(currentRoom.isWin()){
+                    if (currentRoom.isWin()) {
                         nextLevel();
                     }
                 }
 
-                } else if (k == KeyEvent.VK_R) { // verifica se a tecla r foi usada
-                    restartLevel();
-                }
+            } else if (k == KeyEvent.VK_R) { // verifica se a tecla r foi usada
+                restartLevel();
             }
-
-        int t = ImageGUI.getInstance().getTicks();
-        while (lastTickProcessed < t) {
-            processTick();
         }
+
+
+        startBomb();
         ImageGUI.getInstance().update();
     }
 
     private void processTick() {
         lastTickProcessed++;
         if (currentRoom != null) {
-            List<ImageTile> objects = currentRoom.getObjects();
+            List<ImageTile> objects = new ArrayList<>(currentRoom.getObjects());
             for (ImageTile obj : objects) {
                 if (obj instanceof Bomb) {
-                    Bomb bomb = (Bomb) obj;
-                    bomb.tick(); // reduz o contador
+                    ((Bomb) obj).tick(); // reduz o contador
                 }
             }
         }
     }
 
+    public void startBomb() {
+        int t = ImageGUI.getInstance().getTicks();
+        while (lastTickProcessed < t) {
+            processTick();
+        }
+
+    }
 
     public void updateGUI() {
         if (currentRoom != null) {
@@ -113,10 +118,11 @@ public class GameEngine implements Observer {
             updateGUI();
         }
     }
-    public void nextLevel(){
+
+    public void nextLevel() {
         currentLevel++;
-        File nextFile = new File((ROOMS_DIRECTORY +"/room"+ currentLevel+ ".txt"));
-        if(!nextFile.exists()){
+        File nextFile = new File((ROOMS_DIRECTORY + "/room" + currentLevel + ".txt"));
+        if (!nextFile.exists()) {
             gameEnd = true;
             ImageGUI.getInstance().setStatusMessage(("Vitoria, Ganhaste és um campeão!!!!!!!!!!!!!!!111111111111111"));
             return;

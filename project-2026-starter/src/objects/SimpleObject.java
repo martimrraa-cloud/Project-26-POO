@@ -34,8 +34,7 @@ public abstract class SimpleObject implements ImageTile {
     public EntityElement getEntityElement() {
         return null;
     }
-// protected define nivel de acesso ao metodo, permite que classes no mesmo pacote e todas as suclasses que herdam dela acesso ao metodo
-// sugestão de AI
+
     public boolean hasRule(Rules rule) {
         EntityElement type = getEntityElement();
         if (type == null) return false;
