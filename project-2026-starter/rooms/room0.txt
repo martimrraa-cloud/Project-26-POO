@@ -9,7 +9,7 @@ XXX g    X     XXXXXX
 X    g   X X   X   XX
 Xgg   Xx X X g X   XX
 Xg   g X Xg    H    X
-X        X     X XX X
+X        X  X  X XX X
 XX       XXXXXXX g  X
 XXXgg   XXXXXXXX    X
 XXXXXXXXXXXXXXXXXXg X

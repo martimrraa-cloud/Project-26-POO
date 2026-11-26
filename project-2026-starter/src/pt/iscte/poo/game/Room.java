@@ -57,7 +57,7 @@ public class Room {
 //        }
 //        String nome = "Baba";
 
-    /// /        Baba baba = new Baba(new Point2D(5, 5), nome);
+    //       Baba baba = new Baba(new Point2D(5, 5), nome);
 //        r.addObject(baba);
 //
 //        r.player = baba;
