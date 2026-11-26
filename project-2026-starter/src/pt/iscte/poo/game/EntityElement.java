@@ -90,7 +90,14 @@ public enum EntityElement {
         public ImageTile create(String[] data) {
             return new WordFlag(Integer.parseInt(data[1]), Integer.parseInt(data[2]),"word-flag");
         }
+    },
+    EGG("egg"){
+        @Override
+        public ImageTile create(String[] data) {
+            return new Egg(Integer.parseInt(data[1]), Integer.parseInt(data[2]),"egg-1");
+        }
     };
+
 
 
 

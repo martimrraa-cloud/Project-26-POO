@@ -7,6 +7,7 @@ import java.util.List;
 
 import objects.Baba;
 import objects.Bomb;
+import objects.Egg;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.observer.Observed;
@@ -23,12 +24,16 @@ public class GameEngine implements Observer {
     private int plays = 0;
     private int currentLevel = 0;
     private boolean gameEnd = false;
-
+    private String deathMessage = null;
     public void updateStatus() {
         if (currentRoom != null) {
-            String level = currentRoom.getName().replace(".txt", "");
-            String message = "Nível: " + level + " | Jogadas: " + plays;
-            ImageGUI.getInstance().setStatusMessage(message);
+            if (deathMessage != null) {
+                ImageGUI.getInstance().setStatusMessage(deathMessage + " | Carrega em 'R' para reiniciar.");
+            } else {
+                String level = currentRoom.getName().replace(".txt", "");
+                String message = "Nível: " + level + " | Jogadas: " + plays;
+                ImageGUI.getInstance().setStatusMessage(message);
+            }
         }
     }
 
@@ -81,6 +86,9 @@ public class GameEngine implements Observer {
                 if (obj instanceof Bomb) {
                     ((Bomb) obj).tick(); // reduz o contador
                 }
+                else if(obj instanceof Egg){
+                    ((Egg) obj).tick();
+                }
             }
         }
     }
@@ -114,6 +122,7 @@ public class GameEngine implements Observer {
             currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/" + currentRoom.getName()));
             currentRoom.updateRules();
             plays = 0;
+            deathMessage = null;
             updateStatus();
             updateGUI();
         }
@@ -136,6 +145,11 @@ public class GameEngine implements Observer {
         updateStatus();
         updateGUI();
         ImageGUI.getInstance().update();
+    }
+    public void setDeathMessage(String reason) {
+        this.deathMessage = reason;
+        updateStatus();
+        updateGUI();
     }
 
 }

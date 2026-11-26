@@ -33,3 +33,4 @@ wordStop,4,12
 wordFlag,9,11
 wordIs,11,11
 wordWin,13,12
+egg,17,12

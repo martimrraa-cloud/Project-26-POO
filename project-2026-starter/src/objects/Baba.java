@@ -42,8 +42,12 @@ public class Baba extends MovableObject implements ImageTile {
     public boolean alive() {
         return alive;
     }
-    public void dead() {
-        this.alive = false;
+    public void dead(String reason) {
+        if(this.alive) {
+            this.alive = false;
+            GameEngine.getInstance().getCurrentRoom().removeObject(this);
+            GameEngine.getInstance().setDeathMessage(reason);
+        }
     }
 
     @Override
