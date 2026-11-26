@@ -20,11 +20,14 @@ public class Egg extends MovableObject implements Pushable, Collidable {
         this(x, y, nome, 10);
 
     }
+    private boolean isTouched;
     public void tick(){
-        if(!hasHatched()){
-            ticketsToHatch--;
+        if(isTouched) {
+            if(!hasHatched()) {
+                ticketsToHatch--;
 //        } else {
 //            //função para andar
+            }
         }
     }
     @Override
@@ -53,6 +56,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
 
     @Override
     public boolean push(Direction direction) {
+        this.isTouched = true;
         if (hasHatched()) {
             Baba player = GameEngine.getInstance().getPlayer();
             if (player != null) {
@@ -91,6 +95,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
     public void onCollision(SimpleObject object) {
         if ( hasHatched() && object instanceof Baba) {
             ((Baba) object).dead("Comeste o cogumelo venenoso");
+
         }
     }
     @Override

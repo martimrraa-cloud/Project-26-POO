@@ -2,12 +2,8 @@ package objects;
 
 import pt.iscte.poo.game.EntityElement;
 import pt.iscte.poo.game.GameEngine;
-import pt.iscte.poo.game.Rules;
-import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
-
-import javax.lang.model.util.SimpleElementVisitor14;
 import java.util.List;
 
 public class Rock extends MovableObject implements Pushable {
@@ -35,9 +31,9 @@ public class Rock extends MovableObject implements Pushable {
     }
     @Override
     public boolean push(Direction direction){
-        if(!hasRule(Rules.MOVE)){
-            return false;
-        }
+//        if(!hasRule(Rules.MOVE)){
+//            return false;
+//        }
         Point2D nextPos = super.getPosition().plus((direction.asVector()));
         List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
         for(SimpleObject obj : objAtNext){
@@ -62,13 +58,13 @@ public class Rock extends MovableObject implements Pushable {
 
     @Override
     public boolean isTransposable() {
-        if (hasRule(Rules.STOP)) {
-            return false;
-        }
-        if (hasRule(Rules.MOVE)) {
-            return false;
-        }
-        return true;
+//        if (hasRule(Rules.STOP)) {
+//            return false;
+//        }
+//        if (hasRule(Rules.MOVE)) {
+//            return false;
+//        }
+        return false;
     }
     public EntityElement getEntityElement() {
         return EntityElement.ROCK;
