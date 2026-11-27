@@ -1,0 +1,32 @@
+23,17
+XXXXXXXXXXXXXXXXXXXXXXX
+X         X           X
+X         X           X
+X   g     X       g   X
+X         X           X
+X    H    X    H      X
+X         X           X
+X         X           X
+X      g  X  g        X
+X  g      X           X
+X         X           X
+X         X           X
+X         X           X
+X   g     X           X
+X         X           X
+X         X           X
+XXXXXXXXXXXXXXXXXXXXXXX
+
+baba,2,9,r
+ghost,6,9
+box,7,8
+wordBox,2,2
+wordIs,3,2
+wordStop,4,2
+portal,3,13
+portal,13,3
+egg,16,4
+flag,19,12
+wordFlag,15,2
+wordIs,16,2
+wordWin,17,3

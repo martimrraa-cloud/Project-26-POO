@@ -3,14 +3,14 @@ package pt.iscte.poo.game;
 import java.awt.event.KeyEvent;
 import java.io.*;
 import java.util.*;
-import objects.Baba;
-import objects.Bomb;
-import objects.Egg;
+
+import objects.*;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
 import pt.iscte.poo.utils.Direction;
+import pt.iscte.poo.utils.Point2D;
 
 public class GameEngine implements Observer {
 
@@ -60,7 +60,14 @@ public class GameEngine implements Observer {
                 Direction d = Direction.directionFor(k);
                 Baba player = getPlayer();
                 if (player != null && player.alive()) {
+                    Point2D oldPos = player.getPosition();
                     player.move(d);
+
+                    // se o jogador se moveu move o fantasma
+
+                    if(!oldPos.equals(player.getPosition())){
+                        moveGhosts(d.opposite());
+                    }
                     currentRoom.updateRules();
                     plays++;
                     updateStatus();
@@ -101,6 +108,14 @@ public class GameEngine implements Observer {
             processTick();
         }
 
+    }
+    private  void moveGhosts(Direction oppDirection){
+        List<ImageTile> objects = new ArrayList<>(currentRoom.getObjects());
+        for(ImageTile obj : objects){
+            if(obj instanceof Ghost){
+                ((Ghost) obj).move(oppDirection);
+            }
+        }
     }
 
     public void updateGUI() {

@@ -35,5 +35,8 @@ public class Hole extends StaticObject implements Collidable{
             GameEngine.getInstance().getCurrentRoom().removeObject(object);
             System.out.println("Game Over. O Baba caiu no buraco.");
         }
+        if (object instanceof Ghost){
+            GameEngine.getInstance().getCurrentRoom().removeObject(object);
+        }
     }
 }

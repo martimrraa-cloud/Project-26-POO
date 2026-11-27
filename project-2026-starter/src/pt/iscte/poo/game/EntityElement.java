@@ -96,10 +96,13 @@ public enum EntityElement {
         public ImageTile create(String[] data) {
             return new Egg(Integer.parseInt(data[1]), Integer.parseInt(data[2]),"egg-1");
         }
+    },
+    Ghost("ghost"){
+        @Override
+        public ImageTile create(String[] data) {
+            return new Ghost(Integer.parseInt(data[1]), Integer.parseInt(data[2]),"ghost");
+        }
     };
-
-
-
 
 
     private final String name;

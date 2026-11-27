@@ -91,6 +91,9 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
                     GameEngine.getInstance().restartLevel();
                     return;
                 }
+                if(obj instanceof Ghost){
+                    GameEngine.getInstance().getCurrentRoom().removeObject(obj);
+                }
 
             }
         }
