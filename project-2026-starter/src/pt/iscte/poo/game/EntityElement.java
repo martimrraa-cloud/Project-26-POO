@@ -97,10 +97,17 @@ public enum EntityElement {
             return new Egg(Integer.parseInt(data[1]), Integer.parseInt(data[2]),"egg-1");
         }
     },
-    Ghost("ghost"){
+    Ghost("ghost") {
         @Override
         public ImageTile create(String[] data) {
-            return new Ghost(Integer.parseInt(data[1]), Integer.parseInt(data[2]),"ghost");
+            return new Ghost(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "ghost");
+        }
+    },
+
+    Acid("piscina_veneno"){
+        @Override
+        public ImageTile create(String[] data) {
+            return new Acid(Integer.parseInt(data[1]), Integer.parseInt(data[2]),"piscina_veneno");
         }
     };
 

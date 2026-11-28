@@ -11,24 +11,7 @@ public class Rock extends MovableObject implements Pushable {
         super(x, y, name);
     }
 
-    @Override
-    public void move(Direction direct) {
-        // Somar um vetor que corresponda à direção do movimento
-        Point2D position = this.getPosition().plus(direct.asVector());
-        //Criar uma lista que contenha os objetos de uma certa posição
-        List<SimpleObject> Verify = GameEngine.getInstance().getCurrentRoom().getObjectAt(position);
-        boolean canMove = true;
-        //Para cada objeto verificar se este pode ser transposto
-        for (SimpleObject image : Verify) {
-            if (!image.isTransposable()) {
-                canMove = false;
-            }
-        }
-        //se sim mover
-        if (canMove) {
-            this.setPosition(position);
-        }
-    }
+
     @Override
     public boolean push(Direction direction){
 //        if(!hasRule(Rules.MOVE)){

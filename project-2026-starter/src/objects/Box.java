@@ -40,11 +40,7 @@ public class Box extends MovableObject implements Pushable, Collidable {
 
         return true;
     }
-    @Override
-    public void move(Direction direction){
-        Point2D newPos = super.getPosition().plus(direction.asVector());
-        super.setPosition(newPos);
-    }
+
     @Override
     public boolean isTransposable(){
         if (hasRule(Rules.STOP)) {

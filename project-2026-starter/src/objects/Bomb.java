@@ -24,12 +24,7 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
         this.isLit = false; // comeca apagado
     }
 
-    @Override
-    public void move(Direction direct) {
-        Point2D position = this.getPosition().plus(direct.asVector());
-        super.setPosition(position);
 
-    }
 
     @Override
     public boolean push(Direction direction) {
@@ -79,21 +74,21 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
         for (Point2D pointTemp : areaExplode) {
             List<SimpleObject> tempObj = room.getObjectAt(pointTemp);
             for (SimpleObject obj : tempObj) {
-                if (obj instanceof CrackedWall || obj instanceof Box || obj instanceof Rock) {
-                    room.removeObject(obj);
-                }
+
                 if (obj instanceof Wall) {
                     room.removeObject(obj);
                     room.addObject(new CrackedWall(pointTemp.getX(), pointTemp.getY(), "cracked-wall"));
                 }
-                if (obj instanceof Baba) {
+                else if (obj instanceof Baba) {
                     GameEngine.getInstance().getPlayer().dead(" morreste para a explosao ");
                     GameEngine.getInstance().restartLevel();
                     return;
                 }
-                if(obj instanceof Ghost){
+                else if(obj instanceof Ghost){
                     GameEngine.getInstance().getCurrentRoom().removeObject(obj);
                 }
+                else
+                    room.removeObject(obj);
 
             }
         }

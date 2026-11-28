@@ -22,7 +22,7 @@ public class Ghost extends MovableObject implements Collidable {
         // 1º ciclo valida primeiro se o caminho está livre e empurra objetos antes de mover o fantasma
         // evita que o fantasma mate o Baba ou o buraco se estiver
         for (SimpleObject obj : objectsAtNext) {
-            // mão passa pela caixa se boxisstop
+            // não passa pela caixa se boxisstop
             if (obj instanceof Box && !obj.isTransposable()) {
                 return;
             }

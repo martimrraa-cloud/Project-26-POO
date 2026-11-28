@@ -1,21 +1,19 @@
 package objects;
 
 import pt.iscte.poo.game.EntityElement;
+import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.Rules;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-public class Flag extends MovableObject implements SubjectObject{
+import java.util.List;
+
+public class Flag extends MovableObject implements SubjectObject,Pushable{
     public Flag(int x, int y, String nome) {
         super(x, y, nome);
     }
-    public boolean push(Direction direction){
-        return false;
-    }
-    @Override
-    public void move(Direction direction){
-        Point2D newPos = super.getPosition().plus(direction.asVector());
-    }
+
+
     @Override
     public boolean isTransposable(){
         // Se tiver STOP, bloqueia sempre!
@@ -36,6 +34,28 @@ public class Flag extends MovableObject implements SubjectObject{
     @Override
     public EntityElement getEntityElement() {
         return EntityElement.FLAG;
+    }
+
+    @Override
+    public boolean push(Direction direction){
+//        if(!hasRule(Rules.MOVE)){
+//            return false;
+//        }
+        Point2D nextPos = super.getPosition().plus((direction.asVector()));
+        List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
+        for(SimpleObject obj : objAtNext){
+            if(!obj.isTransposable()){ // verifica se é transponível
+                if(obj instanceof Pushable){ // é empurravel
+                    if(!((Pushable) obj).push(direction)){ // efeito cadeia nos objs empurraveis
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+            }
+        }
+        this.move(direction); // a caixa anda
+        return true;
     }
 }
 
