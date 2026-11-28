@@ -1,0 +1,21 @@
+
+Nível: room0 | Jogadas: 29 | Tempo: 6,39 segundos
+Nível: room1 | Jogadas: 67 | Tempo: 13,61 segundos
+Nível: room2 | Jogadas: 79 | Tempo: 15,91 segundos
+Nível: room2 | Jogadas: 80 | Tempo: 22,36 segundos
+Nível: room0 | Jogadas: 33 | Tempo: 7,75 segundos
+Nível: room1 | Jogadas: 78 | Tempo: 23,83 segundos
+Nível: room2 | Jogadas: 70 | Tempo: 14,16 segundos
+Nível: room0 | Jogadas: 29 | Tempo: 7,49 segundos
+Nível: room1 | Jogadas: 88 | Tempo: 23,04 segundos
+Nível: room2 | Jogadas: 76 | Tempo: 15,24 segundos
+Nível: room0 | Jogadas: 30 | Tempo: 6,86 segundos
+Nível: room1 | Jogadas: 84 | Tempo: 22,69 segundos
+Nível: room2 | Jogadas: 68 | Tempo: 11,16 segundos
+Nível: room0 | Jogadas: 29 | Tempo: 14,50 segundos
+Nível: room1 | Jogadas: 73 | Tempo: 15,13 segundos
+Nível: room2 | Jogadas: 83 | Tempo: 12,15 segundos
+Nível: room0 | Jogadas: 33 | Tempo: 9,15 segundos
+Nível: room1 | Jogadas: 58 | Tempo: 11,97 segundos
+Nível: room2 | Jogadas: 78 | Tempo: 11,79 segundos
+Nível: room3 | Jogadas: 80 | Tempo: 84,27 segundos

@@ -1,13 +1,10 @@
 package objects;
 
 import pt.iscte.poo.game.GameEngine;
-import pt.iscte.poo.game.Room;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
-
 import java.util.List;
-import java.util.Random;
 
 public class Baba extends MovableObject implements ImageTile {
 
@@ -42,8 +39,12 @@ public class Baba extends MovableObject implements ImageTile {
     public boolean alive() {
         return alive;
     }
-    public void dead() {
-        this.alive = false;
+    public void dead(String reason) {
+        if(this.alive) {
+            this.alive = false;
+            GameEngine.getInstance().getCurrentRoom().removeObject(this);
+            GameEngine.getInstance().setDeathMessage(reason);
+        }
     }
 
     @Override
