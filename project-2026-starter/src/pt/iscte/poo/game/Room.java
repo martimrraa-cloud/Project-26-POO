@@ -67,6 +67,7 @@ public class Room {
         return player;
     }
 
+   //Percorre a lista objects que contem todos os objetos do mapa e devolve uma lista de SimpleObjects
     public List<SimpleObject> getObjectAt(Point2D p) {
         List<SimpleObject> ObjectsAt = new ArrayList<>();
         for (ImageTile obj : objects) {
@@ -77,6 +78,7 @@ public class Room {
         return ObjectsAt;
     }
 
+    //lê com um scanner o ficheiro de texto room e cria uma sala consoante o seu conteudo
     public  static Room readRoom2 (File f) {
         Room rooms = new Room();
         rooms.setName(f.getName());
@@ -128,7 +130,7 @@ public class Room {
         return null;
     }
 
-//verifica se existe uma frase (subject,is,propertie) valida e se sim adiciona a regra ao hashset
+  //verifica se existe uma frase (subject,is,propertie) valida e se sim adiciona a regra ao hashmap
     private void checkPhrase(Point2D positionSubject, Point2D positionPropertie) {
         SubjectObject subObj = null;
         PropertiesObject propObj = null;
@@ -157,11 +159,11 @@ public class Room {
             activeRules.put(element,newRules);
         }
     }
-
+    // verifica se dentro do Hashmap existe uma regra para aquele objeto
     public boolean hasRule(EntityElement type, Rules property) {
        return type != null && activeRules.get(type) == property;
     }
-//Apaga as regras ja existentes e adiciona novas
+   //Apaga as regras ja existentes e adiciona novas
     public void updateRules(){
         activeRules.clear();
         for(ImageTile tileTemp: objects){
@@ -173,6 +175,7 @@ public class Room {
             }
         }
     }
+    //devolve true ou false consoante o facto do objeto na posição do player possuir uma regra win ou não
     public boolean isWin(){
         if (player == null) return false;
         for (SimpleObject obj : getObjectAt(player.getPosition())) {
