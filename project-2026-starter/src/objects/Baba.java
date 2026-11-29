@@ -59,6 +59,10 @@ public class Baba extends MovableObject implements ImageTile {
         List<SimpleObject> pointObjects = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
         for(SimpleObject obj1 : pointObjects){
             if(!obj1.isTransposable()) {
+                //se o baba tocar no ácido, não empurra, continua o que de seguida ativa o onCollision que o mata
+                if (obj1 instanceof Acid) {
+                    continue;
+                }
                 if (obj1 instanceof Pushable) {
                     if (!((Pushable) obj1).push(direction)) { // se não avançar é porque bateu numa parede
                         return;

@@ -30,3 +30,4 @@ wordWin,18,6
 piscina_veneno,17,3
 piscina_veneno,17,4
 piscina_veneno,17,5
+rock,17,6

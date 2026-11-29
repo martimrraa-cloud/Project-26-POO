@@ -21,6 +21,10 @@ public class Rock extends MovableObject implements Pushable {
         List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
         for(SimpleObject obj : objAtNext){
             if(!obj.isTransposable()){ // verifica se é transponível
+                // Se for acido, a pedra nao o empurra: avanca para cima dele
+                if (obj instanceof Acid) {
+                    continue;
+                }
                 if(obj instanceof Pushable){ // é empurravel
                     if(!((Pushable) obj).push(direction)){ // efeito cadeia nos objs empurraveis
                         return false;
@@ -31,6 +35,12 @@ public class Rock extends MovableObject implements Pushable {
             }
         }
         this.move(direction); // a caixa anda
+        // Verifica colisoes na nova posicao (ex: Acid ou Portal)
+        for (SimpleObject obj : objAtNext) {
+            if (obj instanceof Collidable) {
+                ((Collidable) obj).onCollision(this);
+            }
+        }
         return true;
     }
 

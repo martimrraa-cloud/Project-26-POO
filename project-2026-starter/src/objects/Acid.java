@@ -21,12 +21,15 @@ public class Acid extends MovableObject implements Pushable, Collidable {
             GameEngine.getInstance().getCurrentRoom().removeObject(object);
             System.out.println("Game Over. O Baba caiu no ácido.");
         }
+        if(object instanceof Rock){
+            GameEngine.getInstance().getCurrentRoom().removeObject(object);
+        }
     }
 
 
     @Override
     public boolean push(Direction direction) {
-        this.onCollision(this);
+
         // verifica se existe uma rega que permita mover o objeto, se não houver n é movivel
         // if(!hasRule(Rules.MOVE)){
         //    return false;
@@ -37,7 +40,7 @@ public class Acid extends MovableObject implements Pushable, Collidable {
         List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
         for (SimpleObject obj : objAtNext) {
             if (!obj.isTransposable()) { // verifica se é transponível
-                if (obj instanceof Pushable) { // é empurravel
+                if (obj instanceof Pushable) {// é empurravel
                     if (!((Pushable) obj).push(direction)) { // efeito cadeia nos objs empurraveis
                         return false;
                     }
@@ -59,7 +62,7 @@ public boolean isTransposable() {
 
 @Override
 public int getLayer() {
-    return 0;
+    return 1;
 }
 }
 
