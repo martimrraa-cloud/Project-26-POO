@@ -36,11 +36,7 @@ public class Rock extends MovableObject implements Pushable {
         }
         this.move(direction); // a caixa anda
         // Verifica colisoes na nova posicao (ex: Acid ou Portal)
-        for (SimpleObject obj : objAtNext) {
-            if (obj instanceof Collidable) {
-                ((Collidable) obj).onCollision(this);
-            }
-        }
+        this.Consequence(this, objAtNext);
         return true;
     }
 

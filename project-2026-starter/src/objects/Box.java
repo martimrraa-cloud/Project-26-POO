@@ -32,11 +32,7 @@ public class Box extends MovableObject implements Pushable, Collidable {
             }
         }
         this.move(direction); // a caixa anda
-        for (SimpleObject obj : objAtNext) { // verifica se caiu no buraco
-            if (obj instanceof Collidable) {
-                ((Collidable) obj).onCollision(this);
-            }
-        }
+        this.Consequence(this, objAtNext);
 
         return true;
     }

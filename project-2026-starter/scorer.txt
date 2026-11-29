@@ -43,3 +43,7 @@ Nível: room0 | Jogadas: 29 | Tempo: 7,08 segundos
 Nível: room1 | Jogadas: 86 | Tempo: 20,47 segundos
 Nível: room0 | Jogadas: 27 | Tempo: 7,83 segundos
 Nível: room1 | Jogadas: 68 | Tempo: 15,79 segundos
+Nível: room0 | Jogadas: 27 | Tempo: 7,45 segundos
+Nível: room0 | Jogadas: 31 | Tempo: 7,64 segundos
+Nível: room0 | Jogadas: 32 | Tempo: 6,64 segundos
+Nível: room0 | Jogadas: 30 | Tempo: 6,22 segundos

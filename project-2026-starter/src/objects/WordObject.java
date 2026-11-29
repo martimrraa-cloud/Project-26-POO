@@ -6,22 +6,24 @@ import pt.iscte.poo.utils.Point2D;
 
 import java.util.List;
 
-public class WordObject extends SimpleObject implements Pushable{
+public class WordObject extends SimpleObject implements Pushable {
 
-   public WordObject(int x, int y, String nome){
-       super(x,y,nome);
-   }
+    public WordObject(int x, int y, String nome) {
+        super(x, y, nome);
+    }
 
     @Override
     public boolean isTransposable() {
         return false;
     }
+
     @Override
     public int getLayer() {
         return 5;
     }
+
     @Override
-    public boolean push (Direction direction) {
+    public boolean push(Direction direction) {
         Point2D nextPos = super.getPosition().plus(direction.asVector());
         List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
         for (SimpleObject obj : objAtNext) {
@@ -37,8 +39,9 @@ public class WordObject extends SimpleObject implements Pushable{
                     return false; // Bateu numa parede ou obstáculo fixo
                 }
             }
-    }
+        }
         super.setPosition(nextPos);
+        this.Consequence(this, objAtNext);
         return true;
     }
 }

@@ -7,6 +7,8 @@ import pt.iscte.poo.game.Rules;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
+import java.util.List;
+
 public abstract class SimpleObject implements ImageTile {
     private Point2D position;
     private String name;
@@ -33,6 +35,14 @@ public abstract class SimpleObject implements ImageTile {
 
     public EntityElement getEntityElement() {
         return null;
+    }
+
+    public void Consequence(SimpleObject consequence, List<SimpleObject>  objAtNext ) {
+        for (SimpleObject obj : objAtNext) {
+            if (obj instanceof Collidable) {
+                ((Collidable) obj).onCollision(consequence);
+            }
+        }
     }
 
     public boolean hasRule(Rules rule) {

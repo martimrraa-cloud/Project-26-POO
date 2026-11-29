@@ -44,6 +44,7 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
             }
         }
         this.move(direction);
+        this.Consequence(this, objAtNext);
         return true;
     }
 

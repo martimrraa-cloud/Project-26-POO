@@ -26,6 +26,7 @@ box,15,11
 box,11,14
 flag,20,4
 portal,7,3
+bomb,8,3
 portal,17,5
 wordBox,2,12
 wordIs,3,12

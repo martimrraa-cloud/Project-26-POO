@@ -54,7 +54,8 @@ public class Flag extends MovableObject implements SubjectObject,Pushable{
                 }
             }
         }
-        this.move(direction); // a caixa anda
+        this.move(direction);// a caixa anda
+        this.Consequence(this, objAtNext);
         return true;
     }
 }
