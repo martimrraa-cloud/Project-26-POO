@@ -1,29 +1,32 @@
-21,15
-XXXXXXXXXXXXXXXXXXXXX
-XXX     XXXXXXXXXXXXX
-X  Xx   XXXXXXXXXXXXX
-X  X  g gX     XXXXXX
-X       gX XxX XXXXXX
-X        H   x XXXXXX
-XXX g    X     XXXXXX
-X    g   X X   X   XX
-Xgg   Xx X X g X   XX
-Xg   g X Xg    H    X
-X        X  X  X XX X
-XX       XXXXXXX g  X
-XXXgg   XXXXXXXX    X
-XXXXXXXXXXXXXXXXXXg X
-XXXXXXXXXXXXXXXXXXXXX
+23,17
+XXXXXXXXXXXXXXXXXXXXXXX
+X         X           X
+X         X           X
+X   g     X       g   X
+X         X           X
+X    H    X    H      X
+X         X           X
+X         X           X
+X      g  X  g        X
+X  g      X           X
+X         X           X
+X         X           X
+X         X           X
+X   g     X           X
+X         X           X
+X         X           X
+XXXXXXXXXXXXXXXXXXXXXXX
 
-baba,2,3,r
-box,6,5
-box,12,9
-flag,18,12
-portal,2,5
-portal,14,10
-wordBox,2,10
-wordIs,3,10
-wordMove,5,9
-wordFlag,4,6
-wordIs,6,7
-wordWin,5,8
+baba,2,9,r
+ghost,6,9
+box,7,8
+wordBox,2,2
+wordIs,3,2
+wordStop,4,2
+portal,4,13
+portal,13,3
+egg,16,4
+flag,19,12
+wordFlag,15,2
+wordIs,16,2
+wordWin,17,3

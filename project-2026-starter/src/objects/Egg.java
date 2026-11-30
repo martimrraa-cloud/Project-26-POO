@@ -1,35 +1,44 @@
 package objects;
 
 import pt.iscte.poo.game.GameEngine;
+import pt.iscte.poo.game.Room;
+import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Egg extends MovableObject implements Pushable, Collidable {
     private int ticketsToHatch;
     private Direction currentDirection;
+    private boolean isTouched;
+
 
     public Egg(int x, int y, String nome, int ticketsToExplode) {
         super(x, y, nome);
         this.ticketsToHatch = ticketsToExplode;
         this.currentDirection = Direction.RIGHT;
+        this.isTouched = (ticketsToExplode <= 1);
 
     }
+
     public Egg(int x, int y, String nome) {
         this(x, y, nome, 10);
 
     }
-    private boolean isTouched;
-    public void tick(){
-        if(isTouched) {
-            if(!hasHatched()) {
+
+
+    public void tick() {
+        if (isTouched) {
+            if (!hasHatched()) {
                 ticketsToHatch--;
-//        } else {
-//            //função para andar
+            } else {
+                persue();
             }
         }
     }
+
     @Override
     public void move(Direction direction) {
         Point2D nextPos = super.getPosition().plus(direction.asVector());
@@ -49,6 +58,67 @@ public class Egg extends MovableObject implements Pushable, Collidable {
 
         super.setPosition(nextPos);
     }
+
+    public void persue() {
+        Room room = GameEngine.getInstance().getCurrentRoom();
+        Baba player = room.getPlayer();
+        List<Point2D> allArea = getPosition().getNeighbourhoodPoints();
+        List<Point2D> areaPossible = new ArrayList<>();
+
+        for (Point2D p : allArea) {
+            Direction directionToMove = this.getPosition().directionTo(p);
+            List<SimpleObject> objetosAt = room.getObjectAt(p);
+            if(directionToMove!= null && directionToMove == currentDirection.opposite()) {
+                continue;
+            }
+            if(this.isValidPosition(p, objetosAt)) {
+                areaPossible.add(p);
+            }
+
+        }
+        if(areaPossible.isEmpty() && currentDirection != null) {
+            Point2D ReversePosition = getPosition().plus(currentDirection.opposite().asVector());
+            if(isValidPosition(ReversePosition,room.getObjectAt(ReversePosition))) {
+                areaPossible.add(ReversePosition);
+            }
+        }
+        if(areaPossible.isEmpty()) {
+            return;
+        }
+        Point2D pointToMove = areaPossible.get(0);
+        //distancia inicial tem de ser maior que todas as distancias possiveis
+        int distance = Integer.MAX_VALUE;
+        for (Point2D p : areaPossible) {
+            int tempDistance = p.distanceTo(player.getPosition());
+            if (tempDistance < distance) {
+                pointToMove = p;
+                distance = tempDistance;
+            }
+        }
+
+        Direction directionToMove = this.getPosition().directionTo(pointToMove);
+        this.currentDirection = directionToMove;
+        this.move(directionToMove);
+
+    }
+
+    public boolean isValidPosition(Point2D pos, List<SimpleObject> objAt) {
+        if (!ImageGUI.getInstance().isWithinBounds(pos)) {
+            return false;
+        }
+        for (SimpleObject obj : objAt) {
+            if (obj instanceof Baba) {
+                continue;
+            }
+            if (!obj.isTransposable()) {
+                return false;
+            }
+
+        }
+        return true;
+
+    }
+
     // verifica se eclodiu
     private boolean hasHatched() {
         return ticketsToHatch <= 1;
@@ -93,14 +163,15 @@ public class Egg extends MovableObject implements Pushable, Collidable {
 
     @Override
     public void onCollision(SimpleObject object) {
-        if ( hasHatched() && object instanceof Baba) {
+        if (hasHatched() && object instanceof Baba) {
             ((Baba) object).dead("Comeste o cogumelo venenoso");
 
         }
     }
+
     @Override
     public String getName() {
-        if (ticketsToHatch <=1) {
+        if (ticketsToHatch <= 1) {
             return "npc-2";
         } else if (ticketsToHatch <= 2) {
             return "egg-5";

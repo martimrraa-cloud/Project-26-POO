@@ -51,6 +51,9 @@ public class Ghost extends MovableObject implements Collidable {
             } else if(obj instanceof Hole){
                 ((Hole) obj).onCollision(this);
             }
+            else if(obj instanceof Portal){
+                ((Portal) obj).onCollision(this);
+            }
         }
 }
 
