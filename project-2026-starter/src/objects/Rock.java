@@ -52,7 +52,7 @@ public class Rock extends MovableObject implements Pushable,Collidable {
             return false;
         }
         if (hasRule(Rules.MOVE)) {
-            return true;
+            return false;
         }
         return false;
     }
