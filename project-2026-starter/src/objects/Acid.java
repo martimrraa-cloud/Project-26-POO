@@ -13,6 +13,7 @@ public class Acid extends MovableObject implements Pushable, Collidable {
         super(x, y, nome);
     }
 
+    //
     @Override
     public void onCollision(SimpleObject object) {
         if(object instanceof Baba){
@@ -30,16 +31,13 @@ public class Acid extends MovableObject implements Pushable, Collidable {
     @Override
     public boolean push(Direction direction) {
 
-        // verifica se existe uma rega que permita mover o objeto, se não houver n é movivel
-        // if(!hasRule(Rules.MOVE)){
-        //    return false;
-        // }
-
-
         Point2D nextPos = super.getPosition().plus((direction.asVector()));
         List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
         for (SimpleObject obj : objAtNext) {
             if (!obj.isTransposable()) { // verifica se é transponível
+                if(obj instanceof Rock){
+                    GameEngine.getInstance().getCurrentRoom().removeObject(obj);
+                }
                 if (obj instanceof Pushable) {// é empurravel
                     if (!((Pushable) obj).push(direction)) { // efeito cadeia nos objs empurraveis
                         return false;

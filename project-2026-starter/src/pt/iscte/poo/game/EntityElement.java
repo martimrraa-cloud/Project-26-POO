@@ -67,6 +67,12 @@ public enum EntityElement {
             return new WordBox(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-box");
         }
     },
+    WORD_Rock("wordRock") {
+        @Override
+        public ImageTile create(String[] data) {
+            return new WordRock(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-rock");
+        }
+    },
     WORD_MOVE("wordMove") {
         @Override
         public ImageTile create(String[] data) {
