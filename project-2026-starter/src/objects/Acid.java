@@ -37,6 +37,7 @@ public class Acid extends MovableObject implements Pushable, Collidable {
             if (!obj.isTransposable()) { // verifica se é transponível
                 if(obj instanceof Rock){
                     GameEngine.getInstance().getCurrentRoom().removeObject(obj);
+                    continue;
                 }
                 if (obj instanceof Pushable) {// é empurravel
                     if (!((Pushable) obj).push(direction)) { // efeito cadeia nos objs empurraveis

@@ -15,7 +15,7 @@ public class Rock extends MovableObject implements Pushable,Collidable {
 
     @Override
     public boolean push(Direction direction){
-        if(!hasRule(Rules.MOVE)){
+        if(hasRule(Rules.STOP)){
             return false;
         }
         Point2D nextPos = super.getPosition().plus((direction.asVector()));
@@ -48,12 +48,6 @@ public class Rock extends MovableObject implements Pushable,Collidable {
 
     @Override
     public boolean isTransposable() {
-        if (hasRule(Rules.STOP)) {
-            return false;
-        }
-        if (hasRule(Rules.MOVE)) {
-            return true;
-        }
         return false;
     }
     public EntityElement getEntityElement() {

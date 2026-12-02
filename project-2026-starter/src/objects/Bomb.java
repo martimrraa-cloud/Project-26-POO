@@ -28,6 +28,7 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
 
     @Override
     public boolean push(Direction direction) {
+        this.toLight();// baba ou obj acende a bomba
         return slide(direction);
     }
 
