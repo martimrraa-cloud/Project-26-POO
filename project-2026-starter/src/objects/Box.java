@@ -11,6 +11,8 @@ public class Box extends MovableObject implements Pushable, Collidable {
     public Box(int x, int y, String nome){
         super(x,y,nome);
     }
+
+    //faz as verificacoes necessarias para que a caixa possa ou nao mover, se sim fa-lo atualizando a sua a sua posicao e de seguida ativa a funcao onCollision do objeto afetado caso seje o caso de tal
     @Override
     public boolean push(Direction direction){
         // verifica se existe uma rega que permita mover o objeto, se não houver n é movivel
@@ -37,6 +39,7 @@ public class Box extends MovableObject implements Pushable, Collidable {
         return true;
     }
 
+    //só é transposable se nao houver regras
     @Override
     public boolean isTransposable(){
         if (hasRule(Rules.STOP)) {
@@ -56,7 +59,7 @@ public class Box extends MovableObject implements Pushable, Collidable {
         return EntityElement.BOX;
     }
 
-
+    //consequencia de vitoria caso exista a regra Win valida
     @Override
     public void onCollision(SimpleObject object) {
         if(hasRule(Rules.WIN)){

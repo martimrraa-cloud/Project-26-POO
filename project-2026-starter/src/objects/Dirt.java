@@ -2,7 +2,7 @@ package objects;
 
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
-
+// objeto na layer 0 apenas serve para servir de chao, nao e afetado
 public class Dirt implements ImageTile {
 
     private Point2D position;
