@@ -46,7 +46,9 @@ public class Egg extends MovableObject implements Pushable, Collidable {
 
         for (SimpleObject obj : objectsAtNext) {
             if (obj instanceof Baba) {
-                ((Baba) obj).dead("Comeste o cogumelo venenosos");
+                ((Baba) obj).dead();
+                ImageGUI.getInstance().showMessage("Morreste", "foste comido");
+                GameEngine.getInstance().restartLevel();
                 super.setPosition(nextPos);
                 return;
             }
@@ -130,7 +132,9 @@ public class Egg extends MovableObject implements Pushable, Collidable {
         if (hasHatched()) {
             Baba player = GameEngine.getInstance().getPlayer();
             if (player != null) {
-                player.dead("Comeste o cogumelo venenoso!");
+                player.dead();
+                ImageGUI.getInstance().showMessage("Morreste", "foste comido");
+                GameEngine.getInstance().restartLevel();
             }
             return false;
         }
@@ -164,7 +168,9 @@ public class Egg extends MovableObject implements Pushable, Collidable {
     @Override
     public void onCollision(SimpleObject object) {
         if (hasHatched() && object instanceof Baba) {
-            ((Baba) object).dead("Comeste o cogumelo venenoso");
+            ((Baba) object).dead();
+            ImageGUI.getInstance().showMessage("Morreste", "foste comido");
+            GameEngine.getInstance().restartLevel();
 
         }
     }

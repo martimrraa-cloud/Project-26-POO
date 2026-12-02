@@ -1,6 +1,8 @@
 package objects;
 
 import pt.iscte.poo.game.GameEngine;
+import pt.iscte.poo.gui.ImageGUI;
+import pt.iscte.poo.gui.ImageTile;
 
 import java.util.Objects;
 
@@ -31,9 +33,10 @@ public class Hole extends StaticObject implements Collidable{
         }
         if(object instanceof Baba){
             Baba player = (Baba) object;
-            player.dead("Caiste no buraco, morreste");
+            player.dead();
             GameEngine.getInstance().getCurrentRoom().removeObject(object);
-            System.out.println("Game Over. O Baba caiu no buraco.");
+            ImageGUI.getInstance().showMessage("Morreste", "caiste no buraco");
+            GameEngine.getInstance().restartLevel();
         }
         if (object instanceof Ghost){
             GameEngine.getInstance().getCurrentRoom().removeObject(object);

@@ -71,7 +71,8 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
                     room.addObject(new CrackedWall(pointTemp.getX(), pointTemp.getY(), "cracked-wall"));
                 }
                 else if (obj instanceof Baba) {
-                    GameEngine.getInstance().getPlayer().dead(" morreste para a explosao ");
+                    GameEngine.getInstance().getPlayer().dead();
+                    ImageGUI.getInstance().showMessage("Explodiste", "voaste pelos ares");
                     GameEngine.getInstance().restartLevel();
                     return;
                 }

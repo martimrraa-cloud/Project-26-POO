@@ -2,6 +2,7 @@ package objects;
 
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.Rules;
+import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
@@ -27,32 +28,40 @@ public class Ghost extends MovableObject implements Collidable {
                 return;
             }
         }
-            // 2 empurra os objetos sem acender a bomba e morre no acido
+        Bomb.setGhostPushing(true); // é o fantasma a empurrar
+            // 2 empurra os objetos sem acender a bomba e sem morre no acido
             for(SimpleObject obj : objectsAtNext) {
                 if (obj instanceof Bomb) {
                     // anda mas n acende
                     if(!((Bomb) obj).pushSafely(direction)) {
+                        Bomb.setGhostPushing(false); // desliga a bomba antes do return
                         return;
                     }
                     // este else-if garante que as coisas so são empurradas uma vez
                     } else if (obj instanceof Pushable && !obj.isTransposable()) {
                         // predra word acid etc
                         if (!((Pushable) obj).push(direction)) {
+                            Bomb.setGhostPushing(false); // desliga a bomba antes do return
                             return;
                         }
                     }
         }
+        Bomb.setGhostPushing(false);
             // o fantasma finalmenteee avança
         super.setPosition(nextPos);
 
             // 3 interações na nova posicao,baba->mata, Flag->mata etc....
         for(SimpleObject obj : objectsAtNext){
             if(obj instanceof Baba){
-                ((Baba) obj).dead("morreste para o fantasma");
+                ((Baba) obj).dead();
+                ImageGUI.getInstance().showMessage("Morreste", "foste comido");
+                GameEngine.getInstance().restartLevel();
             } else if(obj instanceof  Flag){
                 Baba player = GameEngine.getInstance().getPlayer();
                 if(player != null){
-                    player.dead("o fantasm tocou na bandeira");
+                    player.dead();
+                    ImageGUI.getInstance().showMessage("Morreste", "caiste no buraco");
+                    GameEngine.getInstance().restartLevel();
                 }
             } else if(obj instanceof Hole){
                 ((Hole) obj).onCollision(this);
@@ -62,6 +71,7 @@ public class Ghost extends MovableObject implements Collidable {
             }
         }
     }
+
 
         @Override
         public boolean isTransposable () {
@@ -76,7 +86,9 @@ public class Ghost extends MovableObject implements Collidable {
         @Override
         public void onCollision (SimpleObject object){
             if (object instanceof Baba) {
-                ((Baba) object).dead("Bateste no fantasma, morreste");
+                ((Baba) object).dead();
+                ImageGUI.getInstance().showMessage("Morreste", "foste comido");
+                GameEngine.getInstance().restartLevel();
 
             }
         }

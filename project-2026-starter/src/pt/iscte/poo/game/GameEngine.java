@@ -69,7 +69,9 @@ public class GameEngine implements Observer {
                         moveGhosts(d.opposite());
                     }
                     currentRoom.updateRules();
-                    plays++;
+                    if(!oldPos.equals(player.getPosition())){
+                        plays++;
+                    }
                     updateStatus();
                     updateGUI();
                     if (currentRoom.isWin()) {

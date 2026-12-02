@@ -2,6 +2,7 @@ package objects;
 
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.Rules;
+import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
@@ -18,9 +19,10 @@ public class Acid extends MovableObject implements Pushable, Collidable {
     public void onCollision(SimpleObject object) {
         if(object instanceof Baba){
             Baba player = (Baba) object;
-            player.dead("Caiste no ácido");
+            player.dead();
             GameEngine.getInstance().getCurrentRoom().removeObject(object);
-            System.out.println("Game Over. O Baba caiu no ácido.");
+            ImageGUI.getInstance().showMessage("Morreste", "estás frito");
+            GameEngine.getInstance().restartLevel();
         }
         if(object instanceof Rock){
             GameEngine.getInstance().getCurrentRoom().removeObject(object);
