@@ -28,24 +28,8 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
 
     @Override
     public boolean push(Direction direction) {
-        this.onCollision(this);
-
-        Point2D nextPos = super.getPosition().plus((direction.asVector()));
-        List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
-        for (SimpleObject obj : objAtNext) {
-            if (!obj.isTransposable()) { // verifica se é transponível
-                if (obj instanceof Pushable) { // é empurravel
-                    if (!((Pushable) obj).push(direction)) { // efeito cadeia nos objs empurraveis
-                        return false;
-                    }
-                } else {
-                    return false;
-                }
-            }
-        }
-        this.move(direction);
-        this.Consequence(this, objAtNext);
-        return true;
+        this.toLight();// baba ou obj acende a bomba
+        return slide(direction);
     }
 
     @Override
@@ -96,10 +80,13 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
         room.removeObject(this);
         GameEngine.getInstance().updateGUI();
     }
+    public void toLight(){
+        this.isLit = true;
+    }
 
     @Override
     public void onCollision(SimpleObject object) {
-        this.isLit = true;
+
     }
 
     @Override
@@ -116,6 +103,27 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
             return "bomb-2";
         }
         return "bomb-1"; // cobre 9 e 10 (e evita devolver null)
+    }
+    public boolean pushSafely(Direction direction){
+        return slide(direction);
+    }
+    private boolean slide(Direction direction){
+        Point2D nextPos = super.getPosition().plus((direction.asVector()));
+        List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
+        for (SimpleObject obj : objAtNext) {
+            if (!obj.isTransposable()) { // verifica se é transponível
+                if (obj instanceof Pushable) { // é empurravel
+                    if (!((Pushable) obj).push(direction)) { // efeito cadeia nos objs empurraveis
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+            }
+        }
+        this.move(direction);
+        this.Consequence(this, objAtNext);
+        return true;
     }
 
 }
