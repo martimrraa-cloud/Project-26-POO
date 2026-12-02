@@ -2,7 +2,6 @@ package objects;
 
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.Rules;
-import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
@@ -17,10 +16,10 @@ public class Ghost extends MovableObject implements Collidable {
         Point2D nextPos = super.getPosition().plus(direction.asVector());
         List<SimpleObject> objectsAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
         // não deixa sair fora dos limites da grelha
-        if (!ImageGUI.getInstance().isWithinBounds(nextPos)) {
+        if (!GameEngine.getInstance().getCurrentRoom().inInside(nextPos)) {
             return;
         }
-        // 1 ciclo valida primeiro se o caminho está livre e empurra objetos antes de mover o fantasma
+        // 1 ciclo valida se hover um boxIsStop nao mexe
         // evita que o fantasma mate o Baba ou o buraco se estiver
         for (SimpleObject obj : objectsAtNext) {
             // não passa pela caixa se boxisstop
@@ -28,7 +27,7 @@ public class Ghost extends MovableObject implements Collidable {
                 return;
             }
         }
-            // 2 empurra os objetos sem acender a bomba e morrer no acido
+            // 2 empurra os objetos sem acender a bomba e morre no acido
             for(SimpleObject obj : objectsAtNext) {
                 if (obj instanceof Bomb) {
                     // anda mas n acende
@@ -46,7 +45,7 @@ public class Ghost extends MovableObject implements Collidable {
             // o fantasma finalmenteee avança
         super.setPosition(nextPos);
 
-            // 3 interações com a prox casa qe o fantasma visitar
+            // 3 interações na nova posicao,baba->mata, Flag->mata etc....
         for(SimpleObject obj : objectsAtNext){
             if(obj instanceof Baba){
                 ((Baba) obj).dead("morreste para o fantasma");

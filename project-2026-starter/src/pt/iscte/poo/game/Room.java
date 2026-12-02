@@ -20,9 +20,12 @@ public class Room {
     private String roomName;
     private Baba player;
     private Map<EntityElement, Rules> activeRules = new HashMap<>();
+    private int width;
+    private int height;
 //Mapa que permite guardar as regras e associas uma chave EntityElement a um valor Rules
     public Room() {
         objects = new ArrayList<>();
+
     }
 
     private void setName(String name) {
@@ -87,6 +90,8 @@ public class Room {
             String[] tempSIze = sc.nextLine().split(",");
             int mapSizeX = Integer.parseInt(tempSIze[0]);
             int mapSizeY = Integer.parseInt(tempSIze[1]);
+            rooms.width = mapSizeX;
+            rooms.height = mapSizeY;
             for (int dy = 0; dy < mapSizeY; dy++) {
                 for (int dx = 0; dx < mapSizeX; dx++) {
                     rooms.addObject(new Dirt(new Point2D(dx, dy)));
@@ -184,5 +189,9 @@ public class Room {
             }
         }
         return false;
+        }
+        //funcao para usar no ghost porque estava a sair da grelha cm o isWithinBounds
+        public boolean inInside(Point2D p){
+        return p.getX() >= 0 && p.getX() < width && p.getY() >= 0 && p.getY() < height;
         }
 }

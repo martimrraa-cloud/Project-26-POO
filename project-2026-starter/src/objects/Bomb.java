@@ -24,11 +24,17 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
         this.isLit = false; // comeca apagado
     }
 
-
-
+    // funcao para o ghost e o ghost + rock não acendam a bomba
+    private static boolean ghostPushing = false;
+    public static void setGhostPushing(boolean push){
+        ghostPushing = push;
+    }
     @Override
     public boolean push(Direction direction) {
-        this.toLight();// baba ou obj acende a bomba
+        // so acende se n for o fantasma a empurrar
+        if(!ghostPushing){
+            this.toLight();
+        }
         return slide(direction);
     }
 
@@ -72,9 +78,9 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
                 else if(obj instanceof Ghost){
                     GameEngine.getInstance().getCurrentRoom().removeObject(obj);
                 }
-                else
+                else if(obj instanceof Box || obj instanceof Rock || obj instanceof CrackedWall) {
                     room.removeObject(obj);
-
+                }
             }
         }
         room.removeObject(this);

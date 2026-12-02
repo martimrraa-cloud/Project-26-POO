@@ -18,7 +18,7 @@ X         X           X
 XXXXXXXXXXXXXXXXXXXXXXX
 
 baba,6,12,r
-ghost,6,9
+ghost,1,7
 box,7,7
 bomb,7,9
 rock,8,8
