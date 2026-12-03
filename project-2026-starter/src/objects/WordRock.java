@@ -1,6 +1,7 @@
 package objects;
 
-import pt.iscte.poo.game.EntityElement;
+import Interfaces.SubjectObject;
+import pt.iscte.poo.game.Enumerados.EntityElement;
 
 public class WordRock extends WordObject implements SubjectObject {
 

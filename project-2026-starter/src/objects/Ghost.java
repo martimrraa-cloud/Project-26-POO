@@ -1,7 +1,9 @@
 package objects;
 
+import Interfaces.Collidable;
+import Interfaces.Pushable;
 import pt.iscte.poo.game.GameEngine;
-import pt.iscte.poo.game.Rules;
+import pt.iscte.poo.game.Enumerados.Rules;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;

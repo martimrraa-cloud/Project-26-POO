@@ -1,5 +1,6 @@
 package objects;
 
+import Interfaces.Pushable;
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;

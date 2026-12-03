@@ -1,4 +1,4 @@
-package pt.iscte.poo.game;
+package pt.iscte.poo.game.Enumerados;
 import objects.CrackedWall;
 import objects.Grass;
 import objects.Hole;

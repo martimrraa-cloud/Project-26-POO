@@ -1,5 +1,7 @@
 package objects;
 
+import Interfaces.Collidable;
+import Interfaces.Pushable;
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.Room;
 import pt.iscte.poo.gui.ImageGUI;
