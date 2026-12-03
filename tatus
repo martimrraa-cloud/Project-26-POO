@@ -1,0 +1,87 @@
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/objects/Acid.class b/project-2026-starter/classes/production/project-2026-starter/objects/Acid.class[m
+[1mdeleted file mode 100644[m
+[1mindex 55f1fd1..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/objects/Acid.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/objects/Baba$1.class b/project-2026-starter/classes/production/project-2026-starter/objects/Baba$1.class[m
+[1mdeleted file mode 100644[m
+[1mindex c132b8e..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/objects/Baba$1.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/objects/Baba.class b/project-2026-starter/classes/production/project-2026-starter/objects/Baba.class[m
+[1mdeleted file mode 100644[m
+[1mindex 34de078..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/objects/Baba.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/objects/Bomb.class b/project-2026-starter/classes/production/project-2026-starter/objects/Bomb.class[m
+[1mdeleted file mode 100644[m
+[1mindex 55361fe..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/objects/Bomb.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/objects/Ghost.class b/project-2026-starter/classes/production/project-2026-starter/objects/Ghost.class[m
+[1mindex e123d68..bc7d88b 100644[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/objects/Ghost.class and b/project-2026-starter/classes/production/project-2026-starter/objects/Ghost.class differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/objects/Rock.class b/project-2026-starter/classes/production/project-2026-starter/objects/Rock.class[m
+[1mdeleted file mode 100644[m
+[1mindex 2153672..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/objects/Rock.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$1.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$1.class[m
+[1mdeleted file mode 100644[m
+[1mindex 66f33be..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$1.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$10.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$10.class[m
+[1mdeleted file mode 100644[m
+[1mindex 29d443b..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$10.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$11.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$11.class[m
+[1mdeleted file mode 100644[m
+[1mindex 69dc3af..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$11.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$12.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$12.class[m
+[1mdeleted file mode 100644[m
+[1mindex 1438fca..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$12.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$13.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$13.class[m
+[1mdeleted file mode 100644[m
+[1mindex e595b15..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$13.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$14.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$14.class[m
+[1mdeleted file mode 100644[m
+[1mindex aab54d3..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$14.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$15.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$15.class[m
+[1mdeleted file mode 100644[m
+[1mindex e934c1a..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$15.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$2.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$2.class[m
+[1mdeleted file mode 100644[m
+[1mindex 27eb462..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$2.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$3.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$3.class[m
+[1mdeleted file mode 100644[m
+[1mindex 232b10a..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$3.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$4.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$4.class[m
+[1mdeleted file mode 100644[m
+[1mindex 664d7a4..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$4.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$5.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$5.class[m
+[1mdeleted file mode 100644[m
+[1mindex 867d715..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$5.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$6.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$6.class[m
+[1mdeleted file mode 100644[m
+[1mindex 043f9e9..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$6.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$7.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$7.class[m
+[1mdeleted file mode 100644[m
+[1mindex f64ac8e..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$7.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$8.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$8.class[m
+[1mdeleted file mode 100644[m
+[1mindex de99ca0..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$8.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$9.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$9.class[m
+[1mdeleted file mode 100644[m
+[1mindex 68953e0..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement$9.class and /dev/null differ
+[1mdiff --git a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement.class b/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement.class[m
+[1mdeleted file mode 100644[m
+[1mindex 0c79f07..0000000[m
+Binary files a/project-2026-starter/classes/production/project-2026-starter/pt/iscte/poo/game/EntityElement.class and /dev/null differ
