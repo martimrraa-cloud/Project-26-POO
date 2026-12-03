@@ -13,6 +13,7 @@ import objects.*;
 import pt.iscte.poo.game.Enumerados.EntityElement;
 import pt.iscte.poo.game.Enumerados.MapElement;
 import pt.iscte.poo.game.Enumerados.Rules;
+import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
@@ -92,6 +93,7 @@ public class Room {
             String[] tempSIze = sc.nextLine().split(",");
             int mapSizeX = Integer.parseInt(tempSIze[0]);
             int mapSizeY = Integer.parseInt(tempSIze[1]);
+
             rooms.width = mapSizeX;
             rooms.height = mapSizeY;
             for (int dy = 0; dy < mapSizeY; dy++) {

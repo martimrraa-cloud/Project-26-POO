@@ -39,3 +39,5 @@ wordIs,16,12
 wordIs,8,1
 wordRock,8,2
 wordMove,8,3
+bomb,20,6
+
