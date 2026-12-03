@@ -61,6 +61,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
         }
 
         super.setPosition(nextPos);
+        this.Consequence(this, objectsAtNext);
     }
 
     public void persue() {

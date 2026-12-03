@@ -3,6 +3,7 @@ package objects;
 import Interfaces.Collidable;
 import Interfaces.Pushable;
 import pt.iscte.poo.game.GameEngine;
+import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
@@ -19,6 +20,7 @@ public class Baba extends MovableObject implements ImageTile {
         super(position.getX(), position.getY(), nome);
         this.direction = direction;
     }
+
     // permite a mudança do atributo name exigido pela classe abstrata SimpleObject que por sua vês faz com que a imagem utilizada para o objeto mude
     @Override
     public String getName() {
@@ -63,32 +65,35 @@ public class Baba extends MovableObject implements ImageTile {
     //define o movimento do baba, faz as verificacoes necessaria quanto às regras do jogo (nao empurrar paredes e objetos estaticos, morrer no veneno,...)
     //se foi possivel mover verifica se existe algum objeto que tenha uma consequencia associada, se sim, ativa-a
     public void move(Direction d) {
+
         this.direction = d;
         Point2D nextPosition = super.getPosition().plus(d.asVector());
+        if (ImageGUI.getInstance().isWithinBounds(nextPosition)) {
 
-        List<SimpleObject> pointObjects = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
-        for (SimpleObject obj1 : pointObjects) {
-            if (!obj1.isTransposable()) {
-                //se o baba tocar no ácido, não empurra, continua o que de seguida ativa o onCollision que o mata
-                if (obj1 instanceof Acid) {
-                    continue;
-                }
-                if (obj1 instanceof Pushable) {
-                    if (!((Pushable) obj1).push(direction)) { // se não avançar é porque bateu numa parede
+            List<SimpleObject> pointObjects = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
+            for (SimpleObject obj1 : pointObjects) {
+                if (!obj1.isTransposable()) {
+                    //se o baba tocar no ácido, não empurra, continua o que de seguida ativa o onCollision que o mata
+                    if (obj1 instanceof Acid) {
+                        continue;
+                    }
+                    if (obj1 instanceof Pushable) {
+                        if (!((Pushable) obj1).push(direction)) { // se não avançar é porque bateu numa parede
+                            return;
+                        }
+                    } else {
                         return;
                     }
-                } else {
-                    return;
                 }
             }
-        }
-        // se o caminho estiver livre ou conseguiu empurrar
-        super.setPosition(nextPosition);
-        List<SimpleObject> actualPos = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
-        for (SimpleObject xobj : actualPos) {
-            if (xobj instanceof Collidable) {
-                Collidable danger = (Collidable) xobj;
-                danger.onCollision(this); // this refere-se ao Baba
+            // se o caminho estiver livre ou conseguiu empurrar
+            super.setPosition(nextPosition);
+            List<SimpleObject> actualPos = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
+            for (SimpleObject xobj : actualPos) {
+                if (xobj instanceof Collidable) {
+                    Collidable danger = (Collidable) xobj;
+                    danger.onCollision(this); // this refere-se ao Baba
+                }
             }
         }
     }
