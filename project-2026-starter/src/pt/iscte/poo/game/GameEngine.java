@@ -153,6 +153,7 @@ public class GameEngine implements Observer {
         String completedLevel = currentRoom.getName().replace(".txt", "");
         saveLevel(completedLevel, plays, timeSeconds);
 
+
         currentLevel++;
         File nextFile = new File((ROOMS_DIRECTORY + "/room" + currentLevel + ".txt"));
         if (!nextFile.exists()) {
@@ -206,6 +207,7 @@ public class GameEngine implements Observer {
     public void showBestScores() {
         // um map para guardar o room(String) e o tempo(double) o map substitui automaticamente o valor antigo
         Map<String, Double> bestTime = new LinkedHashMap<>(); // linked pq mantem a ordem exata em que os niveis foram lidos
+        String nomePlayer = ImageGUI.getInstance().askUser("Introduza o seu nome de usuario: ");
         try (Scanner sc = new Scanner(new File("scorer.txt"))) {
             while (sc.hasNextLine()) {
                 String line = sc.nextLine();
@@ -226,7 +228,7 @@ public class GameEngine implements Observer {
         }
         StringBuilder sb = new StringBuilder("Melhores tempos:\n\n");
         for (String level : bestTime.keySet()) {// entryset devolve a chave e o valor guardados no mapa
-            sb.append(String.format("%s : %.2f secs\n", level, bestTime.get(level))); // String.format faz o mesmo que o printf( o printf não estáva a funcionar ns pq
+            sb.append(String.format("%s : %.2f secs\n", nomePlayer, bestTime.get(level))); // String.format faz o mesmo que o printf( o printf não estáva a funcionar ns pq
         }
         ImageGUI.getInstance().showMessage("Fim de Jogo, Estatistiscas: ", sb.toString());
     }
