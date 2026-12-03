@@ -10,6 +10,7 @@ import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
 import pt.iscte.poo.utils.Direction;
+import pt.iscte.poo.utils.PlayerTime;
 import pt.iscte.poo.utils.Point2D;
 
 public class GameEngine implements Observer {
@@ -20,10 +21,12 @@ public class GameEngine implements Observer {
     private Room currentRoom;
     private int lastTickProcessed = 0;
     private int plays = 0;
+    private int totalPlays = 0; // acumula jogadas de todos os niveis
     private int currentLevel = 0;
     private boolean gameEnd = false;
     private String deathMessage = null;
     private long levelStartTime;
+    private long gameStartTime; // guarda o inicio do jogo completo
 
 
     public void updateStatus() {
@@ -41,7 +44,7 @@ public class GameEngine implements Observer {
     private GameEngine() {
         currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/room0.txt"));
         currentRoom.updateRules();
-        levelStartTime = System.currentTimeMillis();
+        gameStartTime = System.currentTimeMillis();
         updateStatus();
         updateGUI();
     }
@@ -53,7 +56,7 @@ public class GameEngine implements Observer {
     @Override
     public void update(Observed source) {
 
-        if (ImageGUI.getInstance().wasKeyPressed()) {
+        if (!gameEnd && ImageGUI.getInstance().wasKeyPressed()) {
             int k = ImageGUI.getInstance().keyPressed(); // carregou em alguma tecla
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) { // devolve o codigo numerico
@@ -71,6 +74,7 @@ public class GameEngine implements Observer {
                     currentRoom.updateRules();
                     if(!oldPos.equals(player.getPosition())){
                         plays++;
+                        totalPlays++;
                     }
                     updateStatus();
                     updateGUI();
@@ -142,34 +146,34 @@ public class GameEngine implements Observer {
             currentRoom.updateRules();
             plays = 0;
             deathMessage = null;
-            levelStartTime = System.currentTimeMillis();
             updateStatus();
             updateGUI();
         }
     }
 
     public void nextLevel() {
-        double timeSeconds = (System.currentTimeMillis() - levelStartTime) / 1000.0; // conversao d unidades
-        String completedLevel = currentRoom.getName().replace(".txt", "");
-        saveLevel(completedLevel, plays, timeSeconds);
-
-
+        if (gameEnd) {
+            return;
+        }
+        double timeSeconds = (System.currentTimeMillis() - gameStartTime) / 1000.0; // conversao d unidades
         currentLevel++;
         File nextFile = new File((ROOMS_DIRECTORY + "/room" + currentLevel + ".txt"));
         if (!nextFile.exists()) {
             gameEnd = true;
             ImageGUI.getInstance().setStatusMessage(("Vitoria, Ganhaste és um campeão!!!!!!!!!!!!!!!1"));
+            String nomePlayer = ImageGUI.getInstance().askUser("Introduza o nome do jogador:");
+            saveLevel(nomePlayer, totalPlays, timeSeconds);
             showBestScores();
+            System.exit(0);
             return;
+
         }
         ImageGUI.getInstance().clearImages();
         // ler o ficheiro
-        long elapsedMillis = System.currentTimeMillis() - levelStartTime;
         currentRoom = Room.readRoom2(nextFile);
         currentRoom.updateRules();
         plays = 0;
         deathMessage = null;
-        levelStartTime = System.currentTimeMillis();
         // desenhear os novos objts
         updateStatus();
         updateGUI();
@@ -193,7 +197,7 @@ public class GameEngine implements Observer {
                 System.err.println("Erro ao ler ficheiro: " + e.getMessage());
             }
         }
-        lines.add(String.format("Nível: %s | Jogadas: %d | Tempo: %.2f segundos", level, moves, secs));
+        lines.add(String.format("Jogador: %s | Jogadas: %d | Tempo: %.2f segundos", level, moves, secs));
         // adiciona o novo registo
         try (PrintWriter pw =new PrintWriter(file)) {
             for (String line : lines) {
@@ -205,30 +209,35 @@ public class GameEngine implements Observer {
         }
     }
     public void showBestScores() {
-        // um map para guardar o room(String) e o tempo(double) o map substitui automaticamente o valor antigo
-        Map<String, Double> bestTime = new LinkedHashMap<>(); // linked pq mantem a ordem exata em que os niveis foram lidos
-        String nomePlayer = ImageGUI.getInstance().askUser("Introduza o seu nome de usuario: ");
+        List<PlayerTime> listTimes = new ArrayList<>();
+        File file = new File("scorer.txt");
+        if (!file.exists()) {
+            return;
+        }
         try (Scanner sc = new Scanner(new File("scorer.txt"))) {
             while (sc.hasNextLine()) {
                 String line = sc.nextLine();
                 String[] parts = line.split("\\|");
                 if (parts.length >= 3) {
-                    String levelName = parts[0].replace("Nível:", "").trim(); // replace substitui o texto, neste caso nivel
+                    String playerName = parts[0].replace("Jogador:", "").trim(); // replace substitui o texto, neste caso nivel
+                    String moves = parts[1].replace("Jogadas:", "").trim();
                     String time = parts[2].replace("Tempo:", "").replace("segundos", "").trim().replace(",", ".");; // substitui target pelo vazio e o trim apaga espaços em branco
+                    int  movesTotal = Integer.parseInt(moves);
                     double temp = Double.parseDouble(time);
-                    // se o nivel não existe ou o tempo e menor q o anterior
-                    if (!bestTime.containsKey(levelName) || temp < bestTime.get(levelName)) {
-                        bestTime.put(levelName, temp);
-                    }
+                    listTimes.add(new PlayerTime(playerName,temp,movesTotal));
                 }
             }
         } catch (Exception e) {
             System.err.println("Erro ao ler recordes: " + e.getMessage());
             return;
         }
+        Collections.sort(listTimes);
+
         StringBuilder sb = new StringBuilder("Melhores tempos:\n\n");
-        for (String level : bestTime.keySet()) {// entryset devolve a chave e o valor guardados no mapa
-            sb.append(String.format("%s : %.2f secs\n", nomePlayer, bestTime.get(level))); // String.format faz o mesmo que o printf( o printf não estáva a funcionar ns pq
+        int limit = Math.min(10, listTimes.size());
+        for (int i = 0; i<limit; i++) {// entryset devolve a chave e o valor guardados no mapa
+            PlayerTime pt = listTimes.get(i);
+            sb.append(String.format("%d. %s : %.2f secs (%d jogadas)\n",i+1, pt.getNome(), pt.getTime(), pt.getMoves())); // String.format faz o mesmo que o printf( o printf não estáva a funcionar ns pq
         }
         ImageGUI.getInstance().showMessage("Fim de Jogo, Estatistiscas: ", sb.toString());
     }
