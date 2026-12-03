@@ -27,7 +27,7 @@ wordBox,2,2
 wordIs,3,2
 wordStop,4,2
 portal,4,13
-portal,13,3
+portal,11,3
 egg,16,4
 flag,19,12
 wordFlag,15,2
@@ -36,3 +36,6 @@ wordWin,17,3
 rock,16,10
 piscina_veneno,16,11
 wordIs,16,12
+wordIs,8,1
+wordRock,8,2
+wordMove,8,3
