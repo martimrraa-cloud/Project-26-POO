@@ -68,7 +68,7 @@ public class Baba extends MovableObject implements ImageTile {
 
         this.direction = d;
         Point2D nextPosition = super.getPosition().plus(d.asVector());
-        if (ImageGUI.getInstance().isWithinBounds(nextPosition)) {
+        if (this.isWithinFronteir(nextPosition)) {
 
             List<SimpleObject> pointObjects = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
             for (SimpleObject obj1 : pointObjects) {

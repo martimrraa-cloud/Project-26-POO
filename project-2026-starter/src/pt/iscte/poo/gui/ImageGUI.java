@@ -39,9 +39,9 @@ import pt.iscte.poo.utils.Point2D;
  * default image-size is 48x48 and the default grid-size is 10x10.
  * <p>
  * This class is observable and will send an update message everytime a
- * key is pressed.
- * <p>
- * ImageGUI also includes a ticket that notifies the observable on time-based interactions.
+ *  * key is pressed.
+ *  * <p>
+ *  * ImageGUI also includes a ticket that notifies the observable on time-based interactions.
  * <p>
  * The images that ImageTiles refer to MUST be in a folder called
  * "images" directly under the project folder.

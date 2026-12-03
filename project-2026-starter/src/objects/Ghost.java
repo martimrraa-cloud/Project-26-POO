@@ -19,7 +19,7 @@ public class Ghost extends MovableObject implements Collidable {
         Point2D nextPos = super.getPosition().plus(direction.asVector());
         List<SimpleObject> objectsAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
         // não deixa sair fora dos limites da grelha
-        if (ImageGUI.getInstance().isWithinBounds(nextPos)) {
+        if (this.isWithinFronteir(nextPos)) {
 
 
             // 1 ciclo valida se hover um boxIsStop nao mexe

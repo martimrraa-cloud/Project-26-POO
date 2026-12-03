@@ -4,6 +4,7 @@ import Interfaces.Collidable;
 import pt.iscte.poo.game.Enumerados.EntityElement;
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.Enumerados.Rules;
+import pt.iscte.poo.game.Room;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
@@ -37,7 +38,8 @@ public abstract class SimpleObject implements ImageTile {
         return null;
     }
 
-    public void Consequence(SimpleObject consequence, List<SimpleObject>  objAtNext ) {
+    // faz com que caso exista um objeto Collidable na lista, ativa a sua consequencia
+    public void Consequence(SimpleObject consequence, List<SimpleObject> objAtNext) {
         for (SimpleObject obj : objAtNext) {
             if (obj instanceof Collidable) {
                 ((Collidable) obj).onCollision(consequence);
@@ -45,11 +47,19 @@ public abstract class SimpleObject implements ImageTile {
         }
     }
 
+    // verifica se existe alguma regra associada a certo elemento
     public boolean hasRule(Rules rule) {
         EntityElement type = getEntityElement();
         if (type == null) return false;
         return GameEngine.getInstance().getCurrentRoom().hasRule(type, rule);
     }
+
+    //verifica se a posicao dada está dentro das fronteiras do mapa
+    public boolean isWithinFronteir(Point2D point) {
+        Room room = GameEngine.getInstance().getCurrentRoom();
+        return point.getX() < room.getWidth() && point.getY() < room.getHeight() && point.getX() >= 0 && point.getY() >= 0;
+    }
+
     public abstract boolean isTransposable();
 
 }

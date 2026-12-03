@@ -25,7 +25,8 @@ public class Room {
     private Map<EntityElement, Rules> activeRules = new HashMap<>();
     private int width;
     private int height;
-//Mapa que permite guardar as regras e associas uma chave EntityElement a um valor Rules
+
+    //Mapa que permite guardar as regras e associas uma chave EntityElement a um valor Rules
     public Room() {
         objects = new ArrayList<>();
 
@@ -42,6 +43,7 @@ public class Room {
     public void addObject(ImageTile obj) {
         objects.add(obj);
     }
+
     public void removeObject(SimpleObject obj) {
         objects.remove(obj);
     }
@@ -73,7 +75,7 @@ public class Room {
         return player;
     }
 
-   //Percorre a lista objects que contem todos os objetos do mapa e devolve uma lista de SimpleObjects
+    //Percorre a lista objects que contem todos os objetos do mapa e devolve uma lista de SimpleObjects
     public List<SimpleObject> getObjectAt(Point2D p) {
         List<SimpleObject> ObjectsAt = new ArrayList<>();
         for (ImageTile obj : objects) {
@@ -85,7 +87,7 @@ public class Room {
     }
 
     //lê com um scanner o ficheiro de texto room e cria uma sala consoante o seu conteudo
-    public  static Room readRoom2 (File f) {
+    public static Room readRoom2(File f) {
         Room rooms = new Room();
         rooms.setName(f.getName());
         try {
@@ -122,10 +124,10 @@ public class Room {
                 String nome = vectorline[0];
 
                 EntityElement type = EntityElement.forName(nome);
-                if(type != null){
+                if (type != null) {
                     ImageTile xobj = type.create(vectorline);
                     rooms.addObject(xobj);
-                    if(xobj instanceof Baba){
+                    if (xobj instanceof Baba) {
                         rooms.player = (Baba) xobj; // cast para transformar a imagem num objeto
                     }
                 }
@@ -133,13 +135,13 @@ public class Room {
             sc.close();
             return rooms;
 
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println("Erro ao ler o ficheiro: " + e.getMessage());
         }
         return null;
     }
 
-  //verifica se existe uma frase (subject,is,propertie) valida e se sim adiciona a regra ao hashmap
+    //verifica se existe uma frase (subject,is,propertie) valida e se sim adiciona a regra ao hashmap
     private void checkPhrase(Point2D positionSubject, Point2D positionPropertie) {
         SubjectObject subObj = null;
         PropertiesObject propObj = null;
@@ -161,31 +163,34 @@ public class Room {
             Rules newRules = propObj.getRules();
 
 
-            if (activeRules.containsKey(element) && activeRules.get(element) != newRules){
+            if (activeRules.containsKey(element) && activeRules.get(element) != newRules) {
                 GameEngine.getInstance().restartLevel();
                 return;
             }
-            activeRules.put(element,newRules);
+            activeRules.put(element, newRules);
         }
     }
+
     // verifica se dentro do Hashmap existe uma regra para aquele objeto
     public boolean hasRule(EntityElement type, Rules property) {
-       return type != null && activeRules.get(type) == property;
+        return type != null && activeRules.get(type) == property;
     }
-   //Apaga as regras ja existentes e adiciona novas
-    public void updateRules(){
+
+    //Apaga as regras ja existentes e adiciona novas
+    public void updateRules() {
         activeRules.clear();
-        for(ImageTile tileTemp: objects){
-            if(tileTemp instanceof WordIs){
+        for (ImageTile tileTemp : objects) {
+            if (tileTemp instanceof WordIs) {
                 Point2D posTemp = tileTemp.getPosition();
-                checkPhrase(new Point2D(posTemp.getX()-1, posTemp.getY()), new Point2D(posTemp.getX()+1, posTemp.getY()));
+                checkPhrase(new Point2D(posTemp.getX() - 1, posTemp.getY()), new Point2D(posTemp.getX() + 1, posTemp.getY()));
                 //Se a imageTile for a wordIs, verificar se existe alguma regra bem constituida e se sim adicionála ao mapa que contem as regras (checkFrase)
-                checkPhrase(new Point2D(posTemp.getX(), posTemp.getY()-1), new Point2D(posTemp.getX(), posTemp.getY()+1));
+                checkPhrase(new Point2D(posTemp.getX(), posTemp.getY() - 1), new Point2D(posTemp.getX(), posTemp.getY() + 1));
             }
         }
     }
+
     //devolve true ou false consoante o facto do objeto na posição do player possuir uma regra win ou não
-    public boolean isWin(){
+    public boolean isWin() {
         if (player == null) return false;
         for (SimpleObject obj : getObjectAt(player.getPosition())) {
             if (obj.hasRule(Rules.WIN)) {
@@ -193,5 +198,11 @@ public class Room {
             }
         }
         return false;
+    }
+        public int getWidth() {
+        return width;
+        }
+        public int getHeight() {
+        return height;
         }
 }
