@@ -1,14 +1,16 @@
 package objects;
 
-import pt.iscte.poo.game.EntityElement;
+import Interfaces.Pushable;
+import Interfaces.SubjectObject;
+import pt.iscte.poo.game.Enumerados.EntityElement;
 import pt.iscte.poo.game.GameEngine;
-import pt.iscte.poo.game.Rules;
+import pt.iscte.poo.game.Enumerados.Rules;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 import java.util.List;
 
-public class Flag extends MovableObject implements SubjectObject,Pushable{
+public class Flag extends MovableObject implements SubjectObject, Pushable {
     public Flag(int x, int y, String nome) {
         super(x, y, nome);
     }

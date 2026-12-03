@@ -1,6 +1,7 @@
 package objects;
 
-import pt.iscte.poo.game.Rules;
+import Interfaces.PropertiesObject;
+import pt.iscte.poo.game.Enumerados.Rules;
 
 public class WordMove extends WordObject implements PropertiesObject {
     public WordMove(int x, int y, String nome) {

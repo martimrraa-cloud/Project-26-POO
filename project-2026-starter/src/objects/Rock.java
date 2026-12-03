@@ -1,13 +1,15 @@
 package objects;
 
-import pt.iscte.poo.game.EntityElement;
+import Interfaces.Collidable;
+import Interfaces.Pushable;
+import pt.iscte.poo.game.Enumerados.EntityElement;
 import pt.iscte.poo.game.GameEngine;
-import pt.iscte.poo.game.Rules;
+import pt.iscte.poo.game.Enumerados.Rules;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 import java.util.List;
 
-public class Rock extends MovableObject implements Pushable,Collidable {
+public class Rock extends MovableObject implements Pushable, Collidable {
     public Rock(int x, int y, String name) {
         super(x, y, name);
     }

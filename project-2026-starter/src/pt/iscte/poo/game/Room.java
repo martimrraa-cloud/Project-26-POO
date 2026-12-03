@@ -2,16 +2,18 @@ package pt.iscte.poo.game;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 import java.util.List;
 import java.util.Scanner;
 
+import Interfaces.PropertiesObject;
+import Interfaces.SubjectObject;
 import objects.*;
+import pt.iscte.poo.game.Enumerados.EntityElement;
+import pt.iscte.poo.game.Enumerados.MapElement;
+import pt.iscte.poo.game.Enumerados.Rules;
 import pt.iscte.poo.gui.ImageTile;
-import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 public class Room {
@@ -189,9 +191,5 @@ public class Room {
             }
         }
         return false;
-        }
-        //funcao para usar no ghost porque estava a sair da grelha cm o isWithinBounds
-        public boolean inInside(Point2D p){
-        return p.getX() >= 0 && p.getX() < width && p.getY() >= 0 && p.getY() < height;
         }
 }

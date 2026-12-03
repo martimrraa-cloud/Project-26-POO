@@ -1,15 +1,15 @@
 package objects;
 
+import Interfaces.Collidable;
+import Interfaces.Pushable;
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.Room;
 import pt.iscte.poo.gui.ImageTile;
-import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
-import pt.iscte.poo.utils.Vector2D;
 
 import java.util.List;
 
-public class Portal extends StaticObject implements Collidable{
+public class Portal extends StaticObject implements Collidable {
     public Portal(int x,int y, String nome){
         super(x,y,nome);
     }

@@ -1,10 +1,12 @@
 package objects;
 
+import Interfaces.Collidable;
+import Interfaces.Pushable;
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
-import pt.iscte.poo.game.EntityElement;
-import pt.iscte.poo.game.Rules;
+import pt.iscte.poo.game.Enumerados.EntityElement;
+import pt.iscte.poo.game.Enumerados.Rules;
 import java.util.List;
 
 public class Box extends MovableObject implements Pushable, Collidable {

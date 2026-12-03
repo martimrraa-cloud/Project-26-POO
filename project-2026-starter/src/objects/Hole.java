@@ -1,12 +1,10 @@
 package objects;
 
+import Interfaces.Collidable;
 import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.gui.ImageGUI;
-import pt.iscte.poo.gui.ImageTile;
 
-import java.util.Objects;
-
-public class Hole extends StaticObject implements Collidable{
+public class Hole extends StaticObject implements Collidable {
     private boolean isClosed = false;
     public Hole(int x, int y, String nome){
         super(x,y,nome);

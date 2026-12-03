@@ -1,4 +1,4 @@
-package objects;
+package Interfaces;
 
 import pt.iscte.poo.utils.Direction;
 

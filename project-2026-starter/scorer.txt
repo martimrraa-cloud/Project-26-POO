@@ -2,3 +2,4 @@ Jogador: Martim | Jogadas: 286 | Tempo: 70,61 segundos
 Jogador: Martim2 | Jogadas: 287 | Tempo: 79,51 segundos
 Jogador: Joaoa | Jogadas: 254 | Tempo: 53,62 segundos
 Jogador: mamama | Jogadas: 256 | Tempo: 83,92 segundos
+Jogador: Joaoa | Jogadas: 224 | Tempo: 55,70 segundos
