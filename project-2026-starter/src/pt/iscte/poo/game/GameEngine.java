@@ -27,6 +27,7 @@ public class GameEngine implements Observer {
     private String deathMessage = null;
     private long levelStartTime;
     private long gameStartTime; // guarda o inicio do jogo completo
+    private double showTime;
 
 
     public void updateStatus() {
@@ -34,9 +35,9 @@ public class GameEngine implements Observer {
             if (deathMessage != null) {
                 ImageGUI.getInstance().setStatusMessage(deathMessage + " | Carrega em 'R' para reiniciar.");
             } else {
-                String level = currentRoom.getName().replace(".txt", "");
-                String message = "Nível: " + level + " | Jogadas: " + plays;
-                ImageGUI.getInstance().setStatusMessage(message);
+//                String level = currentRoom.getName().replace(".txt","");
+//                String message = "Nível: " + level + " | Jogadas: " + plays + " | Tempo: " + showTime ;
+//                ImageGUI.getInstance().setStatusMessage(message);
             }
         }
     }
@@ -105,6 +106,11 @@ public class GameEngine implements Observer {
                     ((Egg) obj).tick();
                 }
             }
+            showTime = (System.currentTimeMillis() - gameStartTime) / 1000.0;
+            String level = currentRoom.getName().replace(".txt","");
+            String message = "Nível: " + level + " | Jogadas: " + plays + " | Tempo: " + showTime ;
+            ImageGUI.getInstance().setStatusMessage(message);
+
         }
     }
 
