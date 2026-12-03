@@ -162,7 +162,7 @@ public class GameEngine implements Observer {
             gameEnd = true;
             ImageGUI.getInstance().setStatusMessage(("Vitoria, Ganhaste és um campeão!!!!!!!!!!!!!!!1"));
             String nomePlayer = ImageGUI.getInstance().askUser("Introduza o nome do jogador:");
-            saveLevel(nomePlayer, totalPlays, timeSeconds);
+            saveInfoRun(nomePlayer, totalPlays, timeSeconds);
             showBestScores();
             System.exit(0);
             return;
@@ -184,7 +184,8 @@ public class GameEngine implements Observer {
         updateStatus();
         updateGUI();
     }
-    private void saveLevel(String level, int moves, double secs) {
+    //guarda no fichero scorer.txt a informacao de uma jogada
+    private void saveInfoRun(String playerName, int moves, double secs) {
         File file = new File("scorer.txt");
         List<String> lines = new ArrayList<>();
         // se existir lê as linhas antigass
@@ -197,7 +198,7 @@ public class GameEngine implements Observer {
                 System.err.println("Erro ao ler ficheiro: " + e.getMessage());
             }
         }
-        lines.add(String.format("Jogador: %s | Jogadas: %d | Tempo: %.2f segundos", level, moves, secs));
+        lines.add(String.format("Jogador: %s | Jogadas: %d | Tempo: %.2f segundos", playerName, moves, secs));
         // adiciona o novo registo
         try (PrintWriter pw =new PrintWriter(file)) {
             for (String line : lines) {
@@ -208,6 +209,8 @@ public class GameEngine implements Observer {
 
         }
     }
+
+    // esta funcao le o ficheiro scorer.txt, completa a lista listTimes com todos os tempos dos jogadores (PlayerTimes), ordena a lista e de seguida cria uma string com o top 10 tempos
     public void showBestScores() {
         List<PlayerTime> listTimes = new ArrayList<>();
         File file = new File("scorer.txt");
@@ -217,7 +220,7 @@ public class GameEngine implements Observer {
         try (Scanner sc = new Scanner(new File("scorer.txt"))) {
             while (sc.hasNextLine()) {
                 String line = sc.nextLine();
-                String[] parts = line.split("\\|");
+                String[] parts = line.split("\\|"); // utiliza-se \\ para que o java intreprete | como um caracter literal
                 if (parts.length >= 3) {
                     String playerName = parts[0].replace("Jogador:", "").trim(); // replace substitui o texto, neste caso nivel
                     String moves = parts[1].replace("Jogadas:", "").trim();
@@ -235,7 +238,7 @@ public class GameEngine implements Observer {
 
         StringBuilder sb = new StringBuilder("Melhores tempos:\n\n");
         int limit = Math.min(10, listTimes.size());
-        for (int i = 0; i<limit; i++) {// entryset devolve a chave e o valor guardados no mapa
+        for (int i = 0; i<limit; i++) {
             PlayerTime pt = listTimes.get(i);
             sb.append(String.format("%d. %s : %.2f secs (%d jogadas)\n",i+1, pt.getNome(), pt.getTime(), pt.getMoves())); // String.format faz o mesmo que o printf( o printf não estáva a funcionar ns pq
         }
