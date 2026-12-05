@@ -73,7 +73,7 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
                     return;
                 }
                 else if (!(obj instanceof Hole)){
-                    GameEngine.getInstance().getCurrentRoom().removeObject(this);
+                    GameEngine.getInstance().getCurrentRoom().removeObject(obj);
                 }
             }
         }
