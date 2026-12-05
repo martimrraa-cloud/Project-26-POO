@@ -182,10 +182,12 @@ public class Room {
         }
         return false;
     }
-        public int getWidth() {
+
+    public int getWidth() {
         return width;
-        }
-        public int getHeight() {
+    }
+
+    public int getHeight() {
         return height;
-        }
+    }
 }

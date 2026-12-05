@@ -7,6 +7,7 @@ import pt.iscte.poo.game.GameEngine;
 import pt.iscte.poo.game.Enumerados.Rules;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
+
 import java.util.List;
 
 public class Rock extends MovableObject implements Pushable, Collidable {
@@ -16,20 +17,20 @@ public class Rock extends MovableObject implements Pushable, Collidable {
 
 
     @Override
-    public boolean push(Direction direction){
-        if(!hasRule(Rules.MOVE)){
+    public boolean push(Direction direction) {
+        if (!hasRule(Rules.MOVE)) {
             return false;
         }
         Point2D nextPos = super.getPosition().plus((direction.asVector()));
         List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);
-        for(SimpleObject obj : objAtNext){
-            if(!obj.isTransposable()){ // verifica se é transponível
+        for (SimpleObject obj : objAtNext) {
+            if (!obj.isTransposable()) { // verifica se é transponível
                 // Se for acido, a pedra nao o empurra: avanca para cima dele
                 if (obj instanceof Acid) {
                     continue;
                 }
-                if(obj instanceof Pushable){ // é empurravel
-                    if(!((Pushable) obj).push(direction)){ // efeito cadeia nos objs empurraveis
+                if (obj instanceof Pushable) { // é empurravel
+                    if (!((Pushable) obj).push(direction)) { // efeito cadeia nos objs empurraveis
                         return false;
                     }
                 } else {
@@ -56,16 +57,19 @@ public class Rock extends MovableObject implements Pushable, Collidable {
         if (hasRule(Rules.MOVE)) {
             return false;
         }
-        return false;
+        return true;
     }
+
     public EntityElement getEntityElement() {
         return EntityElement.ROCK;
     }
 
     @Override
     public void onCollision(SimpleObject object) {
-        if(hasRule(Rules.WIN)){
-            GameEngine.getInstance().nextLevel();
+        if (object instanceof Baba) {
+            if (hasRule(Rules.WIN)) {
+                GameEngine.getInstance().nextLevel();
+            }
         }
     }
 }

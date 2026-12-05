@@ -64,8 +64,10 @@ public class Box extends MovableObject implements Pushable, Collidable {
     //consequencia de vitoria caso exista a regra Win valida
     @Override
     public void onCollision(SimpleObject object) {
-        if(hasRule(Rules.WIN)){
-            GameEngine.getInstance().nextLevel();
+        if (object instanceof Baba) {
+            if (hasRule(Rules.WIN)) {
+                GameEngine.getInstance().nextLevel();
+            }
         }
     }
 
