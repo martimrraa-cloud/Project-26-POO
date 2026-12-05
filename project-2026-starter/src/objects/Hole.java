@@ -29,14 +29,14 @@ public class Hole extends StaticObject implements Collidable {
             GameEngine.getInstance().getCurrentRoom().removeObject(this);   // remove o buraco
             GameEngine.getInstance().getCurrentRoom().addObject(new Box_in_hole(getPosition().getX(),getPosition().getY(), "box-in-hole")); // adiciona o gif da caixa no buraco
         }
-        if(object instanceof Baba){
+         else if(object instanceof Baba){
             Baba player = (Baba) object;
             player.dead();
             GameEngine.getInstance().getCurrentRoom().removeObject(object);
             ImageGUI.getInstance().showMessage("Morreste", "caiste no buraco");
             GameEngine.getInstance().restartLevel();
         }
-        if (object instanceof Ghost){
+       else {
             GameEngine.getInstance().getCurrentRoom().removeObject(object);
         }
     }

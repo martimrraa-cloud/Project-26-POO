@@ -30,25 +30,16 @@ public class Ghost extends MovableObject implements Collidable {
                     return;
                 }
             }
-            Bomb.setGhostPushing(true); // é o fantasma a empurrar
-            // 2 empurra os objetos sem acender a bomba e sem morre no acido
+            // 2 empurra os objetos que estao a frente do fantasma (pedra, bomba, palavras, acido...)
             for (SimpleObject obj : objectsAtNext) {
-                if (obj instanceof Bomb) {
-                    // anda mas n acende
-                    if (!((Bomb) obj).pushSafely(direction)) {
-                        Bomb.setGhostPushing(false); // desliga a bomba antes do return
-                        return;
-                    }
-                    // este else-if garante que as coisas so são empurradas uma vez
-                } else if (obj instanceof Pushable && !obj.isTransposable()) {
-                    // predra word acid etc
+                if (obj instanceof Pushable && !obj.isTransposable()) {
+                    // se o objeto nao conseguir andar, o fantasma tambem nao anda
                     if (!((Pushable) obj).push(direction)) {
-                        Bomb.setGhostPushing(false); // desliga a bomba antes do return
                         return;
                     }
                 }
             }
-            Bomb.setGhostPushing(false);
+
             // o fantasma finalmenteee avança
             super.setPosition(nextPos);
 
@@ -62,7 +53,7 @@ public class Ghost extends MovableObject implements Collidable {
                     Baba player = GameEngine.getInstance().getPlayer();
                     if (player != null) {
                         player.dead();
-                        ImageGUI.getInstance().showMessage("Morreste", "caiste no buraco");
+                        ImageGUI.getInstance().showMessage("Morreste", "o fantasma apanhou a bandeira");
                         GameEngine.getInstance().restartLevel();
                     }
                 } else if (obj instanceof Hole) {
