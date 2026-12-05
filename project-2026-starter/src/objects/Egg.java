@@ -30,7 +30,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
 
     }
 
-
+    //diminui uma unidade o ticketsToHatch ou chama persue() dependendo do retorno de isTouched
     public void tick() {
         if (isTouched) {
             if (!hasHatched()) {
@@ -40,7 +40,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
             }
         }
     }
-
+    //move o egg e caso mova para a mesma posicao que o baba mata-o
     @Override
     public void move(Direction direction) {
         Point2D nextPos = super.getPosition().plus(direction.asVector());
@@ -48,10 +48,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
 
         for (SimpleObject obj : objectsAtNext) {
             if (obj instanceof Baba) {
-                ((Baba) obj).dead();
-                ImageGUI.getInstance().showMessage("Morreste", "foste comido");
-                GameEngine.getInstance().restartLevel();
-                super.setPosition(nextPos);
+                this.onCollision(obj);
                 return;
             }
             if (!obj.isTransposable()) {
@@ -63,7 +60,8 @@ public class Egg extends MovableObject implements Pushable, Collidable {
         super.setPosition(nextPos);
         this.Consequence(this, objectsAtNext);
     }
-
+    //logica do movimento do fantasme do pacman implementada com ajuda de ai
+    //calcula e movimenta o egg para a posicao mais proxima do baba
     public void persue() {
         Room room = GameEngine.getInstance().getCurrentRoom();
         Baba player = room.getPlayer();
@@ -107,6 +105,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
 
     }
 
+    //verifica se a uma posicao é valida (é tranmotavel)
     public boolean isValidPosition(Point2D pos, List<SimpleObject> objAt) {
         if (!ImageGUI.getInstance().isWithinBounds(pos)) {
             return false;
@@ -116,6 +115,9 @@ public class Egg extends MovableObject implements Pushable, Collidable {
                 continue;
             }
             if (!obj.isTransposable()) {
+                return false;
+            }
+            if (obj instanceof Hole) {
                 return false;
             }
 
@@ -135,9 +137,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
         if (hasHatched()) {
             Baba player = GameEngine.getInstance().getPlayer();
             if (player != null) {
-                player.dead();
-                ImageGUI.getInstance().showMessage("Morreste", "foste comido");
-                GameEngine.getInstance().restartLevel();
+                this.onCollision(player);
             }
             return false;
         }
