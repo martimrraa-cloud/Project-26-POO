@@ -29,15 +29,11 @@ public class GameEngine implements Observer {
     private long gameStartTime; // guarda o inicio do jogo completo
     private double showTime;
 
-
+    //se houver sala e morte do baba cria um popUp
     public void updateStatus() {
         if (currentRoom != null) {
             if (deathMessage != null) {
                 ImageGUI.getInstance().setStatusMessage(deathMessage + " | Carrega em 'R' para reiniciar.");
-            } else {
-//                String level = currentRoom.getName().replace(".txt","");
-//                String message = "Nível: " + level + " | Jogadas: " + plays + " | Tempo: " + showTime ;
-//                ImageGUI.getInstance().setStatusMessage(message);
             }
         }
     }
@@ -69,11 +65,11 @@ public class GameEngine implements Observer {
 
                     // se o jogador se moveu move o fantasma
 
-                    if(!oldPos.equals(player.getPosition())){
+                    if (!oldPos.equals(player.getPosition())) {
                         moveGhosts(d.opposite());
                     }
                     currentRoom.updateRules();
-                    if(!oldPos.equals(player.getPosition())){
+                    if (!oldPos.equals(player.getPosition())) {
                         plays++;
                         totalPlays++;
                     }
@@ -94,6 +90,9 @@ public class GameEngine implements Observer {
         ImageGUI.getInstance().update();
     }
 
+    // dita o que acontece em cada tick
+    // em caso de bomba ou egg chama a respetivas funcoes tick()
+    //faz com que o cabecalho no canto superior esquerdo seja atualizado tick a tick em vez de update em update
     private void processTick() {
         lastTickProcessed++;
         if (currentRoom != null) {
@@ -101,18 +100,18 @@ public class GameEngine implements Observer {
             for (ImageTile obj : objects) {
                 if (obj instanceof Bomb) {
                     ((Bomb) obj).tick(); // reduz o contador
-                }
-                else if(obj instanceof Egg){
+                } else if (obj instanceof Egg) {
                     ((Egg) obj).tick();
                 }
             }
             showTime = (System.currentTimeMillis() - gameStartTime) / 1000.0;
-            String level = currentRoom.getName().replace(".txt","");
-            String message = "Nível: " + level + " | Jogadas: " + plays + " | Tempo: " + showTime ;
+            String level = currentRoom.getName().replace(".txt", "");
+            String message = "Nível: " + level + " | Jogadas: " + plays + " | Tempo: " + showTime;
             ImageGUI.getInstance().setStatusMessage(message);
 
         }
     }
+
 
     public void startBomb() {
         int t = ImageGUI.getInstance().getTicks();
@@ -121,10 +120,11 @@ public class GameEngine implements Observer {
         }
 
     }
-    private  void moveGhosts(Direction oppDirection){
+     // se existir um ghost na sala move-o
+    private void moveGhosts(Direction oppDirection) {
         List<ImageTile> objects = new ArrayList<>(currentRoom.getObjects());
-        for(ImageTile obj : objects){
-            if(obj instanceof Ghost){
+        for (ImageTile obj : objects) {
+            if (obj instanceof Ghost) {
                 ((Ghost) obj).move(oppDirection);
             }
         }
@@ -185,11 +185,13 @@ public class GameEngine implements Observer {
         updateGUI();
         ImageGUI.getInstance().update();
     }
+
     public void setDeathMessage(String reason) {
         this.deathMessage = reason;
         updateStatus();
         updateGUI();
     }
+
     //guarda no fichero scorer.txt a informacao de uma jogada
     private void saveInfoRun(String playerName, int moves, double secs) {
         File file = new File("scorer.txt");
@@ -206,7 +208,7 @@ public class GameEngine implements Observer {
         }
         lines.add(String.format("Jogador: %s | Jogadas: %d | Tempo: %.2f segundos", playerName, moves, secs));
         // adiciona o novo registo
-        try (PrintWriter pw =new PrintWriter(file)) {
+        try (PrintWriter pw = new PrintWriter(file)) {
             for (String line : lines) {
                 pw.println(line);
             }
@@ -230,10 +232,11 @@ public class GameEngine implements Observer {
                 if (parts.length >= 3) {
                     String playerName = parts[0].replace("Jogador:", "").trim(); // replace substitui o texto, neste caso nivel
                     String moves = parts[1].replace("Jogadas:", "").trim();
-                    String time = parts[2].replace("Tempo:", "").replace("segundos", "").trim().replace(",", ".");; // substitui target pelo vazio e o trim apaga espaços em branco
-                    int  movesTotal = Integer.parseInt(moves);
+                    String time = parts[2].replace("Tempo:", "").replace("segundos", "").trim().replace(",", ".");
+                    ; // substitui target pelo vazio e o trim apaga espaços em branco
+                    int movesTotal = Integer.parseInt(moves);
                     double temp = Double.parseDouble(time);
-                    listTimes.add(new PlayerTime(playerName,temp,movesTotal));
+                    listTimes.add(new PlayerTime(playerName, temp, movesTotal));
                 }
             }
         } catch (Exception e) {
@@ -242,11 +245,11 @@ public class GameEngine implements Observer {
         }
         Collections.sort(listTimes);
 
-        StringBuilder sb = new StringBuilder("Melhores tempos:\n\n");
+        StringBuilder sb = new StringBuilder("Melhores tempos:\n\n"); //sugestao de ia
         int limit = Math.min(10, listTimes.size());
-        for (int i = 0; i<limit; i++) {
+        for (int i = 0; i < limit; i++) {
             PlayerTime pt = listTimes.get(i);
-            sb.append(String.format("%d. %s : %.2f secs (%d jogadas)\n",i+1, pt.getNome(), pt.getTime(), pt.getMoves())); // String.format faz o mesmo que o printf( o printf não estáva a funcionar ns pq
+            sb.append(String.format("%d. %s : %.2f secs (%d jogadas)\n", i + 1, pt.getNome(), pt.getTime(), pt.getMoves())); // String.format faz o mesmo que o printf( o printf não estáva a funcionar ns pq
         }
         ImageGUI.getInstance().showMessage("Fim de Jogo, Estatistiscas: ", sb.toString());
     }

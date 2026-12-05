@@ -22,6 +22,7 @@ public class Room {
     private List<ImageTile> objects;
     private String roomName;
     private Baba player;
+    //estrutura de dados sugerida por ia permite associar um objeto a uma regra, facilita a proibicao da existencia de duas regras simultaneas num objeto
     private Map<EntityElement, Rules> activeRules = new HashMap<>();
     private int width;
     private int height;
@@ -53,24 +54,6 @@ public class Room {
         return objects;
     }
 
-//    public static Room readRoom(File f) {
-//        Room r = new Room();
-//        r.setName(f.getName());
-//
-//        for (int i = 0; i <= 10; i++) {
-//            ImageTile dirt = new Dirt(new Point2D(i, i));
-//            r.addObject(dirt);
-//            ImageTile dirt2 = new Dirt(new Point2D(10 - i, i));
-//            r.addObject(dirt2);
-//        }
-//        String nome = "Baba";
-
-    //       Baba baba = new Baba(new Point2D(5, 5), nome);
-//        r.addObject(baba);
-//
-//        r.player = baba;
-//        return r;
-//    }
     public Baba getPlayer() {
         return player;
     }
