@@ -1,0 +1,32 @@
+23,17
+XXXXXXXXXXXXXXXXXXXXXXX
+X     XXXXX       X   X
+X  g  XXXXX     g XXXXX
+X                     X
+X     XXXXX           X
+X  g  XXXXX       g   X
+X     XXXXX           X
+XXXXXXXXXXX    g      X
+XXXXXXXXXXXXXXXXX XXXXX
+X   g                 X
+X                     X
+X        g       g    X
+X                 XXXXX
+X     g           X   X
+X                 H   X
+X        g        X   X
+XXXXXXXXXXXXXXXXXXXXXXX
+baba,2,3,r
+egg,7,3
+rock,17,8
+box,14,14
+flag,20,14
+wordFlag,19,1
+wordIs,20,1
+wordWin,21,1
+wordRock,12,5
+wordIs,13,5
+wordMove,14,6
+wordBox,3,10
+wordIs,4,10
+wordMove,5,12

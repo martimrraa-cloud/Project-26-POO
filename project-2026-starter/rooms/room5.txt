@@ -1,0 +1,39 @@
+23,17
+XXXXXXXXXXXXXXXXXXXXXXX
+X    g           XX   X
+X           g    XXXXXX
+XXXXXXXXXXXXXXX  XXXXXX
+X   g               g X
+X        g            X
+X  XXXXXXXXXXXXXXXXXXXX
+X     g        g      X
+X                     X
+XXXXXXXXXXXXXXXXXXX   X
+X  g            g     X
+X        g            X
+X   XXXXXXXXXXXXXXXXXXX
+X           g         X
+X     g               X
+X                   g X
+XXXXXXXXXXXXXXXXXXXXXXX
+baba,1,1,r
+ghost,10,11
+ghost,5,10
+flag,21,14
+wordFlag,19,1
+wordIs,20,1
+wordWin,21,1
+piscina_veneno,8,1
+piscina_veneno,13,2
+piscina_veneno,11,4
+piscina_veneno,6,5
+piscina_veneno,16,4
+piscina_veneno,9,7
+piscina_veneno,15,8
+piscina_veneno,5,8
+piscina_veneno,13,10
+piscina_veneno,7,11
+piscina_veneno,10,13
+piscina_veneno,15,14
+piscina_veneno,8,15
+piscina_veneno,18,13
