@@ -54,7 +54,7 @@ Hierarquia principal:
 
 
 Decisoes do grup:
-- a flag so e objetivo quando a regra flag is win esta formadano mapa
+- a flag so e objetivo quando a regra flag is win esta formada no mapa
 - a rock so se move quando existea regra rock is move
 - cada tipo de objeto so pode ter uma regra ativa de cada vez
 - a pontuacao e guardada segundo esta formatacao : Jogador: nome | Jogadas: n | Tempo: t segundos

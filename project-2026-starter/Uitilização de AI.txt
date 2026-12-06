@@ -15,6 +15,8 @@ Casos Concretos:
 -Sugestão de utilização de um HashMap para o armazenamento das regras
 -Na elaboração do diagrama de classes, a IA foi usada para reorganizar a disposição das classes e das ligações.
 -Apoio na escolha da estrutura de dados e na ordenação dos registos através da interface Comparable e Collections.sort() na classe PlayerTime, bem como na leitura/escrita do ficheiro scorer.txt.
+-Apoio na identificação e na realização do tratamente de exceções
+
 
 
 Exemplo de Prompt utilizado:

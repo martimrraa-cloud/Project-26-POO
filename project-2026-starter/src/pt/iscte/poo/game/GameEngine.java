@@ -188,6 +188,7 @@ public class GameEngine implements Observer {
         if (!nextFile.exists()) {
             gameEnd = true;
             ImageGUI.getInstance().setStatusMessage(("Vitoria, Ganhaste és um campeão!!!!!!!!!!!!!!!1"));
+
             String nomePlayer = ImageGUI.getInstance().askUser("Introduza o nome do jogador:");
             //no caso de nomes vazios substituir por "Anónimo" e no caso de "|" por "" .
             if (nomePlayer == null || nomePlayer.trim().isEmpty()) {
@@ -196,10 +197,13 @@ public class GameEngine implements Observer {
                 nomePlayer = nomePlayer.replace("|", "").trim();
             }
             saveInfoRun(nomePlayer, totalPlays, timeSeconds);
+
+            // metodo mo gameEngine grava o nome, as jogadase o tempo no ficheiro
+
+
             showBestScores();
             System.exit(0);
             return;
-
         }
         // O ficheiro do proximo nível existe enato arrega com tratamento de excecoes
         if (!loadRoom(nextFile)) {
@@ -217,7 +221,7 @@ public class GameEngine implements Observer {
     private void saveInfoRun(String playerName, int moves, double secs) {
         File file = new File("scorer.txt");
         List<String> lines = new ArrayList<>();
-        // se existir lê as linhas antigass
+        // se existir le as linhas antigass
         if (file.exists()) {
             try (Scanner sc = new Scanner(file)) {
                 while (sc.hasNextLine()) {

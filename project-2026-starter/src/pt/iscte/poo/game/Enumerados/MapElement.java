@@ -6,7 +6,7 @@ import objects.Wall;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
-
+//Enumerado que associa os caracteres da grelha dos ficheiros de mapa às imagens
 public enum MapElement {
     WALL('X') {
         @Override
@@ -29,6 +29,7 @@ public enum MapElement {
     MapElement(char symbol) {
         this.symbol = symbol;
     }
+    //Procura o elemento de mapa correspondente ao símbolo lido do ficheiro.
     public static MapElement forSymbol(char symbol) {
         for (MapElement e : values()) {
             if (e.symbol == symbol) {

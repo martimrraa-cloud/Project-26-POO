@@ -14,7 +14,7 @@ public class Ghost extends MovableObject implements Collidable {
     public Ghost(int x, int y, String nome) {
         super(x, y, nome);
     }
-
+// move o ghost consoante as regras propostas
     public void move(Direction direction) {
         Point2D nextPos = super.getPosition().plus(direction.asVector());
         List<SimpleObject> objectsAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);

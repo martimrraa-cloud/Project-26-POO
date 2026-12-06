@@ -39,6 +39,7 @@ public class Flag extends MovableObject implements SubjectObject, Pushable {
     }
 
     @Override
+    //empurra a flag
     public boolean push(Direction direction){
 //        if(!hasRule(Rules.MOVE)){
 //            return false;
