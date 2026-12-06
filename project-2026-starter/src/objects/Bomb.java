@@ -33,7 +33,7 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
 
         return slide(direction);
     }
-
+    // a bomba n pode ser atravessada
     @Override
     public boolean isTransposable() {
         return false;
@@ -43,7 +43,7 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
     public int getLayer() {
         return 2; // acima do chão
     }
-
+    // chama o tick que diminui o contador e explode
     public void tick() {
         if (isLit) {
             ticketsToExplode--;
@@ -52,7 +52,8 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
             }
         }
     }
-
+    // destroi os objetos a volta paredes passam a parede rachada, o baba morre e o nivel recomeca,
+    // os restantes objetos  sao removidos
     private void explode() {
         Room room = GameEngine.getInstance().getCurrentRoom();
         List<Point2D> areaExplode = getPosition().getWideNeighbourhoodPoints();
@@ -80,15 +81,16 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
         room.removeObject(this);
         GameEngine.getInstance().updateGUI();
     }
+    // acende o rastilho
     public void toLight(){
         this.isLit = true;
     }
-
+    // a bomba nao tem efeito quando outro objeto lhe toca
     @Override
     public void onCollision(SimpleObject object) {
 
     }
-
+    // devolve a imagem da bomba consoante os ticks
     @Override
     public String getName() {
         if (ticketsToExplode <=1) {
@@ -104,6 +106,7 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
         }
         return "bomb-1"; // evita devolver null
     }
+    //move a bomba na posicao dada e empurra em cadeia os objetos a frente
     private boolean slide(Direction direction){
         Point2D nextPos = super.getPosition().plus((direction.asVector()));
         List<SimpleObject> objAtNext = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPos);

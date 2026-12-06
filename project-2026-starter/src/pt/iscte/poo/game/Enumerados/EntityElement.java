@@ -3,7 +3,7 @@ import objects.*;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
-
+// entidades que aparecem no  ficheiro da sala
 public enum EntityElement {
     BABA("baba") {
         @Override
@@ -119,7 +119,7 @@ public enum EntityElement {
 
 
     private final String name;
-
+    // guarda o nome que identifica a entidade no ficheiro
     EntityElement(String name) {
         this.name = name;
     }
@@ -132,6 +132,6 @@ public enum EntityElement {
         }
         return null;
     }
-
+    // cria o objeto desta entidade
     public abstract ImageTile create(String[] data);
 }

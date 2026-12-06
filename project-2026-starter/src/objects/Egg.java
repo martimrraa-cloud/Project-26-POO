@@ -129,6 +129,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
     }
 
     @Override
+    // ao ser empurrado o ovo comeca a contar se ja eclodiu segue o movimento do baba e se lhe tocar mata
     public boolean push(Direction direction) {
         this.isTouched = true;
         if (hasHatched()) {
@@ -156,16 +157,19 @@ public class Egg extends MovableObject implements Pushable, Collidable {
     }
 
     @Override
+    // ovo nao pode ser atravessado
     public boolean isTransposable() {
         return false;
     }
 
     @Override
+    // acima dos objetos normais
     public int getLayer() {
         return 3;
     }
 
     @Override
+    // se eclodiu ao tocar no baba mata-o
     public void onCollision(SimpleObject object) {
         if (hasHatched() && object instanceof Baba) {
             ((Baba) object).dead();
@@ -176,6 +180,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
     }
 
     @Override
+    // devolve a imagem consoante o numero de ticks do ovo
     public String getName() {
         if (ticketsToHatch <= 1) {
             return "npc-2";

@@ -33,19 +33,19 @@ public class Room {
         objects = new ArrayList<>();
 
     }
-
+    // altera o nome da sala
     private void setName(String name) {
         roomName = name;
     }
-
+    // devolve o nome da sala
     public String getName() {
         return roomName;
     }
-
+    // adiciona um objeto a sala
     public void addObject(ImageTile obj) {
         objects.add(obj);
     }
-
+    // remove um objeto da sala
     public void removeObject(SimpleObject obj) {
         objects.remove(obj);
     }

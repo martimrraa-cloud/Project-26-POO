@@ -21,7 +21,7 @@ public class Baba extends MovableObject implements ImageTile {
         this.direction = direction;
     }
 
-    // permite a mudança do atributo name exigido pela classe abstrata SimpleObject que por sua vês faz com que a imagem utilizada para o objeto mude
+    // permite a mudança do atributo name exigido pela classe abstrata SimpleObject que por sua ves faz com que a imagem utilizada para o objeto mude
     @Override
     public String getName() {
         if (this.direction == null) {
@@ -62,7 +62,7 @@ public class Baba extends MovableObject implements ImageTile {
         return 25;
     }
 
-    //define o movimento do baba, faz as verificacoes necessaria quanto às regras do jogo (nao empurrar paredes e objetos estaticos, morrer no veneno,...)
+    //define o movimento do baba, faz as verificacoes necessaria quanto as regras do jogo (nao empurrar paredes e objetos estaticos, morrer no veneno,...)
     //se foi possivel mover verifica se existe algum objeto que tenha uma consequencia associada, se sim, ativa-a
     public void move(Direction d) {
 
@@ -73,7 +73,7 @@ public class Baba extends MovableObject implements ImageTile {
             List<SimpleObject> pointObjects = GameEngine.getInstance().getCurrentRoom().getObjectAt(nextPosition);
             for (SimpleObject obj1 : pointObjects) {
                 if (!obj1.isTransposable()) {
-                    //se o baba tocar no ácido, não empurra, continua o que de seguida ativa o onCollision que o mata
+                    //se o baba tocar no acido, nao empurra, continua o que de seguida ativa o onCollision que o mata
                     if (obj1 instanceof Acid) {
                         continue;
                     }

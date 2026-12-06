@@ -18,7 +18,7 @@ public class Rock extends MovableObject implements Pushable, Collidable {
 
     @Override
     public boolean push(Direction direction) {
-        // a pedra empurra-se sempre
+        // a pedra empuurra se cumprir a regra
         if (!hasRule(Rules.MOVE)) {
             return false;
         }

@@ -58,6 +58,7 @@ public class Acid extends MovableObject implements Pushable, Collidable {
 
 
     @Override
+    // o acido nao pode ser atravessado
     public boolean isTransposable() {
         return false;
     }
@@ -65,6 +66,6 @@ public class Acid extends MovableObject implements Pushable, Collidable {
     @Override
     public int getLayer() {
         return 1;
-    }
+    } // acima do chao
 }
 

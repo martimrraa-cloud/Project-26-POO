@@ -12,6 +12,7 @@ public class Hole extends StaticObject implements Collidable {
     }
 
     @Override
+    // buraco pode ser atravessado
     public boolean isTransposable() {
         return true;
     }

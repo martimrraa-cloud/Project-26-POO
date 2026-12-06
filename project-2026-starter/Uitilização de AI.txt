@@ -1,0 +1,31 @@
+Utilização de Inteligência Artificial
+Para a realização deste trabalho usamos Inteligência Artificial como ferramenta de apoio.
+No decorrer do projeto usamos ia principalmente como um acelerador,
+ou seja, para fazer verificações de bugs, ajudar na organização de ideias,
+na interpretação do fluxo do projeto e principalmente para auxiliar na interpretação do código inicialmente fornecido.
+
+
+Casos Concretos:
+
+-Sugestão da utilização de  strinbuilder na função showBestScour na class GameEngine.
+-Ajuda no desenvolvimento do movimento do objeto Egg.
+-Ajuda na correção no movimento do Ghost que saia fora do mapa (deu a conhecer a função inWhithBounds).
+-Criação de Imagens (Bomba, Ácido, Portal, Egg, Fantasma, ...).
+-Criação de salas
+-Sugestão de utilização de um HashMap para o armazenamento das regras
+-Na elaboração do diagrama de classes, a IA foi usada para reorganizar a disposição das classes e das ligações.
+-Apoio na escolha da estrutura de dados e na ordenação dos registos através da interface Comparable e Collections.sort() na classe PlayerTime, bem como na leitura/escrita do ficheiro scorer.txt.
+
+
+Exemplo de Prompt utilizado:
+
+-Prompt inicial: Eu sou estudante de engenharia informática no ISCTE e tenho como objetivo realizar o seguinte projeto. Assumindo o papel de professor e orientador ajuda-me a perceber o fluxo do projeto.
+-Prompt usada no UML : Verifica se falta alguma coisa no ficheiro UML e ajuda-me a organizar melhor as ligações, sem alterar as classes, as cores nem os nomes das ligações.
+-Porque é que um HashMap é melhor do que uma lista para guardar as regras?
+
+
+Validação crítica e limitações:
+
+Todas as sugestões geradas foram analisadas, testadas e adaptadas à arquitetura do projeto antes de serem integradas.
+Como a IA não conhecia de raiz as especificidades da biblioteca gráfica fornecida (ImageGUI, Point2D), apresentou por vezes métodos incompatíveis ou falhas em casos limite (como o comportamento do Egg em túneis ou conflitos entre regras simultâneas),
+exigindo revisão manual e testes contínuos pela nossa parte para garantir a correção final do código.
