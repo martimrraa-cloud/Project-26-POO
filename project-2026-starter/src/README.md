@@ -6,7 +6,6 @@ As regras do jogo sao frases formadas por blocos de palavras no mapa (por exempl
 Autores: Joao Pires e Martim Antunes
 
 Como compilar e correr:
-- Java JDK 25
 1. Abrir a pasta do projeto e correr a classe pt.iscte.poo.game.Main
 
 
