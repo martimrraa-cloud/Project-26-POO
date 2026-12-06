@@ -71,9 +71,6 @@ public class Egg extends MovableObject implements Pushable, Collidable {
         for (Point2D p : allArea) {
             Direction directionToMove = this.getPosition().directionTo(p);
             List<SimpleObject> objetosAt = room.getObjectAt(p);
-            if(directionToMove!= null && directionToMove == currentDirection.opposite()) {
-                continue;
-            }
             if(this.isValidPosition(p, objetosAt)) {
                 areaPossible.add(p);
             }

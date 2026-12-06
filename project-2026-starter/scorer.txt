@@ -5,3 +5,4 @@ Jogador: mamama | Jogadas: 256 | Tempo: 83,92 segundos
 Jogador: poiuyt | Jogadas: 318 | Tempo: 77,16 segundos
 Jogador: martimmm | Jogadas: 331 | Tempo: 77,67 segundos
 Jogador: null | Jogadas: 710 | Tempo: 161,08 segundos
+Jogador: jorge | Jogadas: 750 | Tempo: 219,49 segundos
