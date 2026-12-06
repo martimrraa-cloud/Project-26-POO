@@ -4,6 +4,11 @@ No decorrer do projeto usamos ia principalmente como um acelerador,
 ou seja, para fazer verificações de bugs, ajudar na organização de ideias,
 na interpretação do fluxo do projeto e principalmente para auxiliar na interpretação do código inicialmente fornecido.
 
+Modelos Utilizados:
+
+-Claude
+-Gemini
+
 
 Casos Concretos:
 
@@ -15,7 +20,8 @@ Casos Concretos:
 -Sugestão de utilização de um HashMap para o armazenamento das regras
 -Na elaboração do diagrama de classes, a IA foi usada para reorganizar a disposição das classes e das ligações.
 -Apoio na escolha da estrutura de dados e na ordenação dos registos através da interface Comparable e Collections.sort() na classe PlayerTime, bem como na leitura/escrita do ficheiro scorer.txt.
--Apoio na identificação e na realização do tratamente de exceções
+-Apoio na identificação e na realização do tratamente de exceções.
+-Avisos quanto à repetição de codigo e possíveis otimizações.
 
 
 
