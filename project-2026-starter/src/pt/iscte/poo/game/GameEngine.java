@@ -82,7 +82,11 @@ public class GameEngine implements Observer {
                 if (player != null && player.alive()) {
                     Point2D oldPos = player.getPosition();
                     player.move(d);
-
+                    if (currentRoom.getPlayer() != player) {
+                        totalPlays++;
+                        ImageGUI.getInstance().update();
+                        return;
+                    }
                     // se o jogador se moveu move o fantasma
 
                     if (!oldPos.equals(player.getPosition())) {
