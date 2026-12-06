@@ -45,6 +45,11 @@ Objetos do jogo:
 
 Hierarquia principal:
 
+- SimpleObject: classe base de todos os objetos
+- StaticObject: objetos que nao se mexem, extende simpleObject
+- WordObject: e base das palavras, implementa subjectObject e propertiesObject
+- Pushalble: implementada pelos objetos que podem ser empurrados e collidable
+
 
 
 
