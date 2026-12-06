@@ -82,13 +82,13 @@ public enum EntityElement {
     WORD_STOP("wordStop") {
         @Override
         public ImageTile create(String[] data) {
-            return new WordStop(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-stop"); // Corrigido!
+            return new WordStop(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-stop");
         }
     },
     WORD_WIN("wordWin") {
         @Override
         public ImageTile create(String[] data) {
-            return new WordWin(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-win"); // Corrigido!
+            return new WordWin(Integer.parseInt(data[1]), Integer.parseInt(data[2]), "word-win");
         }
     },
     WORD_FLAG("wordFlag"){

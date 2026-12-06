@@ -188,7 +188,7 @@ public class Egg extends MovableObject implements Pushable, Collidable {
         } else if (ticketsToHatch <= 8) {
             return "egg-2";
         }
-        return "egg-1"; // cobre 9 e 10 (e evita devolver null)
+        return "egg-1"; //  evita devolver null
     }
 
 }
