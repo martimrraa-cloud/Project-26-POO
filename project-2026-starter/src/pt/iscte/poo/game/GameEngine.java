@@ -39,7 +39,7 @@ public class GameEngine implements Observer {
     }
 
     private GameEngine() {
-        currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/room1.txt"));
+        currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/room0.txt"));
         currentRoom.updateRules();
         gameStartTime = System.currentTimeMillis();
         updateStatus();
