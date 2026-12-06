@@ -77,15 +77,14 @@ public class Baba extends MovableObject implements ImageTile {
                     if (obj1 instanceof Acid) {
                         continue;
                     }
+                    // se for bomb acende o rastilho
+                    if (obj1 instanceof Bomb) {
+                        ((Bomb) obj1).toLight();
+                    }
                     if (obj1 instanceof Pushable) {
                         if (!((Pushable) obj1).push(direction)) { // se não avançar é porque bateu numa parede
                             return;
                         }
-                        // se for bomb acende o rastilho
-                        if (obj1 instanceof Bomb) {
-                            ((Bomb) obj1).toLight();
-                        }
-
                         } else {
                             return; // baba n anda
                         }

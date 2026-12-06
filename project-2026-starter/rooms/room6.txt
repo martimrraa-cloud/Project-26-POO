@@ -1,32 +1,95 @@
-23,17
-XXXXXXXXXXXXXXXXXXXXXXX
-X     XXXXX       X   X
-X  g  XXXXX     g XXXXX
-X                     X
-X     XXXXX           X
-X  g  XXXXX       g   X
-X     XXXXX           X
-XXXXXXXXXXX    g      X
-XXXXXXXXXXXXXXXXX XXXXX
-X   g                 X
-X                     X
-X        g       g    X
-X                 XXXXX
-X     g           X   X
-X                 H   X
-X        g        X   X
-XXXXXXXXXXXXXXXXXXXXXXX
-baba,2,3,r
-egg,7,3
-rock,17,8
-box,14,14
-flag,20,14
-wordFlag,19,1
-wordIs,20,1
-wordWin,21,1
-wordRock,12,5
-wordIs,13,5
-wordMove,14,6
-wordBox,3,10
-wordIs,4,10
-wordMove,5,12
+27,27
+XXXXXXXXXXXXXXXXXXXXXXXXXXX
+X   g  g g gg         g   X
+XXXXXXXXXXXXXXXXXXXXXXXXXgX
+X        gg             X X
+X XXXXXXXXXXXXXXXXXXXXX XgX
+X X                   X X X
+XgX X                 X X X
+X X X                 X X X
+X X X                 X X X
+X X X                 XgX X
+X X X                 X X X
+X X X                 XgX X
+X XgX                 XgX X
+X X X                 X X X
+XgX X                 X X X
+X X X                 X X X
+X X X                 X X X
+X X X                 X X X
+X X X                 XgX X
+X X X                 X X X
+X X X                 X XgX
+X X X                 X X X
+X X XXXXXXXXXXXXXXXXXXXgX X
+XgXg   gg g g           XgX
+XgXXXXXXXXXXXXXXXXXXXXXXX X
+X   g    g                X
+XXXXXXXXXXXXXXXXXXXXXXXXXXX
+baba,2,1,r
+flag,8,6
+flag,10,6
+flag,8,7
+flag,10,7
+flag,9,8
+flag,9,9
+flag,9,10
+flag,12,6
+flag,13,6
+flag,14,6
+flag,12,7
+flag,14,7
+flag,12,8
+flag,14,8
+flag,12,9
+flag,14,9
+flag,12,10
+flag,13,10
+flag,14,10
+flag,16,6
+flag,18,6
+flag,16,7
+flag,18,7
+flag,16,8
+flag,18,8
+flag,16,9
+flag,18,9
+flag,16,10
+flag,17,10
+flag,18,10
+flag,6,12
+flag,10,12
+flag,6,13
+flag,10,13
+flag,6,14
+flag,8,14
+flag,10,14
+flag,6,15
+flag,8,15
+flag,10,15
+flag,7,16
+flag,9,16
+flag,12,12
+flag,13,12
+flag,14,12
+flag,13,13
+flag,13,14
+flag,13,15
+flag,12,16
+flag,13,16
+flag,14,16
+flag,16,12
+flag,19,12
+flag,16,13
+flag,17,13
+flag,19,13
+flag,16,14
+flag,18,14
+flag,19,14
+flag,16,15
+flag,19,15
+flag,16,16
+flag,19,16
+wordFlag,10,19
+wordIs,12,19
+wordWin,14,19

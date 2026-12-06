@@ -18,15 +18,15 @@ public class Flag extends MovableObject implements SubjectObject, Pushable {
     //só é transposable se nao houver regras
     @Override
     public boolean isTransposable(){
-        // Se tiver STOP, bloqueia sempre!
+        // Se tiver stop, bloqueia
         if (hasRule(Rules.STOP)) {
             return false;
         }
-        // Se tiver MOVE, é empurrável (não deixa passar por cima sem empurrar)
+        // Se tiver move, é empurravel (não deixa passar por cima sem empurrar
         if (hasRule(Rules.MOVE)) {
             return false;
         }
-        // Caso contrário (ex: Flag normal, ou qualquer objeto com WIN), é transponível!
+        // C   caso contrario (ex: Flag normal, ou qualquer objeto com WIN
         return true;
     }
     @Override

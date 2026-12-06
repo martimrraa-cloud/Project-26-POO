@@ -102,7 +102,7 @@ public class Bomb extends MovableObject implements Pushable, Collidable {
         } else if (ticketsToExplode <= 8) {
             return "bomb-2";
         }
-        return "bomb-1"; // cobre 9 e 10 (e evita devolver null)
+        return "bomb-1"; // evita devolver null
     }
     private boolean slide(Direction direction){
         Point2D nextPos = super.getPosition().plus((direction.asVector()));
