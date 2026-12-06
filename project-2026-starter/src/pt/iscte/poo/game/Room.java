@@ -1,6 +1,7 @@
 package pt.iscte.poo.game;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -70,14 +71,31 @@ public class Room {
     }
 
     //lê com um scanner o ficheiro de texto room e cria uma sala consoante o seu conteudo
-    public static Room readRoom2(File f) {
+    //Tratamento de excecoes teve o auxilio de IA
+    public static Room readRoom2(File f) throws FileNotFoundException {
         Room rooms = new Room();
         rooms.setName(f.getName());
-        try {
-            Scanner sc = new Scanner(f);
-            String[] tempSIze = sc.nextLine().split(",");
-            int mapSizeX = Integer.parseInt(tempSIze[0]);
-            int mapSizeY = Integer.parseInt(tempSIze[1]);
+        try (Scanner sc = new Scanner(f)) {
+            if (!sc.hasNextLine()) {
+                throw new IllegalArgumentException("O ficheiro está vazio" + f.getName());
+            }
+            String[] tempSize = sc.nextLine().trim().split(",");
+            if (tempSize.length != 2) {
+                throw new IllegalArgumentException("Dimenções invalidas" + f.getName());
+            }
+            int mapSizeX;
+            int mapSizeY;
+
+            try {
+                mapSizeX = Integer.parseInt(tempSize[0].trim());
+                mapSizeY = Integer.parseInt(tempSize[1].trim());
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("Dimensões não numéricas em " + f.getName());
+            }
+
+            if (mapSizeX <= 0 || mapSizeY <= 0) {
+                throw new IllegalArgumentException("As dimensões do mapa têm de ser positivas em " + f.getName());
+            }
 
             rooms.width = mapSizeX;
             rooms.height = mapSizeY;
@@ -88,7 +106,18 @@ public class Room {
             }
             int y = 0;
             while (y < mapSizeY) {
+                if (!sc.hasNextLine()) {
+                    throw new IllegalArgumentException(
+                            "Faltam linhas na grelha de " + f.getName() + " (esperadas: " + mapSizeY + ", lidas: " + y + ")."
+                    );
+                }
                 String linhaMapa = sc.nextLine();
+                if (linhaMapa.length() != mapSizeX) {
+                    throw new IllegalArgumentException(
+                            "Largura inválida na linha " + y + " de " + f.getName() +
+                                    " (esperado: " + mapSizeX + ", encontrado: " + linhaMapa.length() + ")."
+                    );
+                }
                 for (int x = 0; x < mapSizeX; x++) {
                     Point2D point = new Point2D(x, y);
                     char objetoMapa = linhaMapa.charAt(x);
@@ -104,24 +133,36 @@ public class Room {
                 String line = sc.nextLine().trim();
                 if (line.isEmpty()) continue;
                 String[] vectorline = line.split(",");
+                if (vectorline.length < 3) {
+                    throw new IllegalArgumentException("Linha de entidade incompleta em " + f.getName() + ": " + line);
+                }
                 String nome = vectorline[0];
-
                 EntityElement type = EntityElement.forName(nome);
-                if (type != null) {
+                if(type == null) {
+                    throw new IllegalArgumentException("Tipo de entidade desconhecida em " + f.getName() + ": " + line);
+                }
+                try {
+                    int entX = Integer.parseInt(vectorline[1].trim());
+                    int entY = Integer.parseInt(vectorline[2].trim());
+                    if (entX < 0 || entX >= mapSizeX || entY < 0 || entY >= mapSizeY) {
+                        throw new IllegalArgumentException("Coordenadas fora dos limites para '" + nome + "' em " + f.getName());
+                    }
                     ImageTile xobj = type.create(vectorline);
                     rooms.addObject(xobj);
                     if (xobj instanceof Baba) {
                         rooms.player = (Baba) xobj; // cast para transformar a imagem num objeto
                     }
+                }catch (NumberFormatException e){
+                    throw new IllegalArgumentException("Coordenadas não numéricas na linha '" + line + "' em " + f.getName());
                 }
             }
-            sc.close();
+
+            if (rooms.player == null) {
+                throw new IllegalArgumentException("O mapa " + f.getName() + " não contém nenhum jogador (Baba).");
+            }
             return rooms;
 
-        } catch (Exception e) {
-            System.out.println("Erro ao ler o ficheiro: " + e.getMessage());
         }
-        return null;
     }
 
     //verifica se existe uma frase (subject,is,propertie) valida e se sim adiciona a regra ao hashmap

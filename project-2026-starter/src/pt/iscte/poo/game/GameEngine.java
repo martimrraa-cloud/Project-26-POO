@@ -37,21 +37,41 @@ public class GameEngine implements Observer {
             }
         }
     }
+    private boolean loadRoom(File file) {
+        try {
+            currentRoom = Room.readRoom2(file);
+            currentRoom.updateRules();
+            plays = 0;
+            deathMessage = null;
+            updateStatus();
+            updateGUI();
+            return true;
+        } catch (FileNotFoundException | IllegalArgumentException e) {
+            ImageGUI.getInstance().showMessage("Erro ao carregar mapa", e.getMessage());
+            System.err.println("Erro ao ler o ficheiro: " + e.getMessage());
+            return false;
+        }
+    }
 
     private GameEngine() {
-        currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/room0.txt"));
-        currentRoom.updateRules();
+        if (!loadRoom(new File(ROOMS_DIRECTORY + "/room0.txt"))) {
+            System.exit(0);
+        }
         gameStartTime = System.currentTimeMillis();
-        updateStatus();
-        updateGUI();
+
     }
 
     public static GameEngine getInstance() {
         return INSTANCE;
     }
 
+    // a cada clik de tecla dá update ao mapa atualizando todos os objetos (player, ghost, bomb) e atualiza as regras
+    //verifica vitoria
     @Override
     public void update(Observed source) {
+        if (currentRoom == null) {
+            return;
+        }
 
         if (!gameEnd && ImageGUI.getInstance().wasKeyPressed()) {
             int k = ImageGUI.getInstance().keyPressed(); // carregou em alguma tecla
@@ -104,15 +124,16 @@ public class GameEngine implements Observer {
                     ((Egg) obj).tick();
                 }
             }
-            showTime = (System.currentTimeMillis() - gameStartTime) / 1000.0;
-            String level = currentRoom.getName().replace(".txt", "");
-            String message = "Nível: " + level + " | Jogadas: " + plays + " | Tempo: " + showTime;
-            ImageGUI.getInstance().setStatusMessage(message);
-
+            if (deathMessage == null && !gameEnd) {
+                showTime = (System.currentTimeMillis() - gameStartTime) / 1000.0;
+                String level = currentRoom.getName().replace(".txt", "");
+                String message = "Nível: " + level + " | Jogadas: " + plays + " | Tempo: " + showTime;
+                ImageGUI.getInstance().setStatusMessage(message);
+            }
         }
     }
 
-
+    // inicia a bomba
     public void startBomb() {
         int t = ImageGUI.getInstance().getTicks();
         while (lastTickProcessed < t) {
@@ -120,7 +141,8 @@ public class GameEngine implements Observer {
         }
 
     }
-     // se existir um ghost na sala move-o
+
+    // se existir um ghost na sala move-o
     private void moveGhosts(Direction oppDirection) {
         List<ImageTile> objects = new ArrayList<>(currentRoom.getObjects());
         for (ImageTile obj : objects) {
@@ -139,6 +161,9 @@ public class GameEngine implements Observer {
 
 
     public Baba getPlayer() {
+        if (currentRoom == null) {
+            return null;
+        }
         return currentRoom.getPlayer();
     }
 
@@ -146,14 +171,10 @@ public class GameEngine implements Observer {
         return currentRoom;
     }
 
+    // dá restart ao nivel
     public void restartLevel() {
         if (currentRoom != null) {
-            currentRoom = Room.readRoom2(new File(ROOMS_DIRECTORY + "/" + currentRoom.getName()));
-            currentRoom.updateRules();
-            plays = 0;
-            deathMessage = null;
-            updateStatus();
-            updateGUI();
+            loadRoom(new File(ROOMS_DIRECTORY+"/"+currentRoom.getName()));
         }
     }
 
@@ -168,22 +189,22 @@ public class GameEngine implements Observer {
             gameEnd = true;
             ImageGUI.getInstance().setStatusMessage(("Vitoria, Ganhaste és um campeão!!!!!!!!!!!!!!!1"));
             String nomePlayer = ImageGUI.getInstance().askUser("Introduza o nome do jogador:");
+            //no caso de nomes vazios substituir por "Anónimo" e no caso de "|" por "" .
+            if (nomePlayer == null || nomePlayer.trim().isEmpty()) {
+                nomePlayer = "Anónimo";
+            } else {
+                nomePlayer = nomePlayer.replace("|", "").trim();
+            }
             saveInfoRun(nomePlayer, totalPlays, timeSeconds);
             showBestScores();
             System.exit(0);
             return;
 
         }
-        ImageGUI.getInstance().clearImages();
-        // ler o ficheiro
-        currentRoom = Room.readRoom2(nextFile);
-        currentRoom.updateRules();
-        plays = 0;
-        deathMessage = null;
-        // desenhear os novos objts
-        updateStatus();
-        updateGUI();
-        ImageGUI.getInstance().update();
+        // O ficheiro do proximo nível existe enato arrega com tratamento de excecoes
+        if (!loadRoom(nextFile)) {
+            gameEnd = true;
+        }
     }
 
     public void setDeathMessage(String reason) {
@@ -228,18 +249,20 @@ public class GameEngine implements Observer {
         try (Scanner sc = new Scanner(new File("scorer.txt"))) {
             while (sc.hasNextLine()) {
                 String line = sc.nextLine();
-                String[] parts = line.split("\\|"); // utiliza-se \\ para que o java intreprete | como um caracter literal
-                if (parts.length >= 3) {
-                    String playerName = parts[0].replace("Jogador:", "").trim(); // replace substitui o texto, neste caso nivel
-                    String moves = parts[1].replace("Jogadas:", "").trim();
-                    String time = parts[2].replace("Tempo:", "").replace("segundos", "").trim().replace(",", ".");
-                    ; // substitui target pelo vazio e o trim apaga espaços em branco
-                    int movesTotal = Integer.parseInt(moves);
-                    double temp = Double.parseDouble(time);
-                    listTimes.add(new PlayerTime(playerName, temp, movesTotal));
+               //verifica de a linha nao é vazia
+                if (line.trim().isEmpty()) {
+                    continue;
                 }
+                //tenta adicionar uma linha se nao der manda excecao
+                try {
+                    listTimes.add(verifyFileSintax(line));
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Linha ignorada no scorer.txt: " + e.getMessage());
+                }
+
             }
-        } catch (Exception e) {
+
+        } catch (FileNotFoundException e) {
             System.err.println("Erro ao ler recordes: " + e.getMessage());
             return;
         }
@@ -252,5 +275,39 @@ public class GameEngine implements Observer {
             sb.append(String.format("%d. %s : %.2f secs (%d jogadas)\n", i + 1, pt.getNome(), pt.getTime(), pt.getMoves())); // String.format faz o mesmo que o printf( o printf não estáva a funcionar ns pq
         }
         ImageGUI.getInstance().showMessage("Fim de Jogo, Estatistiscas: ", sb.toString());
+    }
+
+    //trata excessoes possiveis na leitura do ficheiro scorer.txt
+    private PlayerTime verifyFileSintax(String playerInfo) throws IllegalArgumentException {
+        String[] parts = playerInfo.split("\\|"); // utiliza-se \\ para que o java intreprete | como um caracter literal
+        if (parts.length != 3) {
+            throw new IllegalArgumentException("Sintax Invalida de ficheiro");
+        }
+
+        String playerName = parts[0].trim();
+        String moves = parts[1].trim();
+        String time = parts[2].trim();
+
+        if (!playerName.startsWith("Jogador:") || !moves.startsWith("Jogadas:") || !time.startsWith("Tempo:") || !time.endsWith("segundos")) {
+            throw new IllegalArgumentException("Sintax Invalida de ficheiro");
+        }
+
+        try {
+            playerName = playerName.replace("Jogador:", "").trim();
+            if (playerName.isEmpty()) {
+                throw new IllegalArgumentException("Player sem nome");
+            }
+            moves = moves.replace("Jogadas:", "").trim();
+            time = time.replace("Tempo:", "").replace("segundos", "").trim().replace(",", ".");
+            int movesTotal = Integer.parseInt(moves);
+            double temp = Double.parseDouble(time);
+
+            if ((movesTotal < 0) || (temp < 0)) {
+                throw new IllegalArgumentException("Sintax Invalida de ficheiro");
+            }
+            return new PlayerTime(playerName, temp, movesTotal);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Sintax Invalida de ficheiro");
+        }
     }
 }
