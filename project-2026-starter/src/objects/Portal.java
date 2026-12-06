@@ -21,6 +21,8 @@ public class Portal extends StaticObject implements Collidable {
     public int getLayer() {
         return 1; // acima da terra, mas abaixo do Baba
     }
+    //define a colisao
+    // faz com que se houver um objeto movivel a frente do portal este se mova e se a saida estiver tapada o portal é inutilizado
     public void onCollision(SimpleObject obj) {
         Portal destination = findOtherPortal();
         if (destination != null) {
@@ -67,6 +69,7 @@ public class Portal extends StaticObject implements Collidable {
             obj.setPosition(finalPos);
         }
     }
+    //encontra a posicao do portal de saida
     private Portal findOtherPortal() {
         for (ImageTile tile : GameEngine.getInstance().getCurrentRoom().getObjects()) {
             if (tile instanceof  Portal && tile != this){

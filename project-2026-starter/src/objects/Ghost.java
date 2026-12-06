@@ -73,7 +73,7 @@ public class Ghost extends MovableObject implements Collidable {
         public int getLayer () {
             return 3;
         }
-
+    // cso haja colisao mata o baba e reenicia o nivel
         @Override
         public void onCollision (SimpleObject object){
             if (object instanceof Baba) {

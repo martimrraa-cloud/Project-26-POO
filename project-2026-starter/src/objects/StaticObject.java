@@ -1,5 +1,5 @@
 package objects;
-
+//classe pai dos objetos nao moviveis
 public abstract class StaticObject extends SimpleObject {
 
 

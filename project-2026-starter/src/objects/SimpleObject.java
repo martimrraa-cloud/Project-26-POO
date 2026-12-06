@@ -9,7 +9,7 @@ import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
 import java.util.List;
-
+//classe pai de todos os objetos
 public abstract class SimpleObject implements ImageTile {
     private Point2D position;
     private String name;

@@ -48,7 +48,7 @@ public class Rock extends MovableObject implements Pushable, Collidable {
     public int getLayer() {
         return 2;
     }
-
+// so é se houver regra para tal
     @Override
     public boolean isTransposable() {
         if (hasRule(Rules.STOP)) {
@@ -59,11 +59,11 @@ public class Rock extends MovableObject implements Pushable, Collidable {
         }
         return true;
     }
-
+// devolve entidade rock
     public EntityElement getEntityElement() {
         return EntityElement.ROCK;
     }
-
+// caso haja a regra win proximo nivel
     @Override
     public void onCollision(SimpleObject object) {
         if (object instanceof Baba) {

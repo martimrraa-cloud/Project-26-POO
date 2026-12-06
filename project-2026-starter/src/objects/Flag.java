@@ -15,7 +15,7 @@ public class Flag extends MovableObject implements SubjectObject, Pushable {
         super(x, y, nome);
     }
 
-
+    //só é transposable se nao houver regras
     @Override
     public boolean isTransposable(){
         // Se tiver STOP, bloqueia sempre!

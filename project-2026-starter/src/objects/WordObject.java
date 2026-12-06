@@ -6,7 +6,7 @@ import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 import java.util.List;
-
+// classe pai de todos os objetos palavra
 public class WordObject extends SimpleObject implements Pushable {
 
     public WordObject(int x, int y, String nome) {
@@ -22,7 +22,7 @@ public class WordObject extends SimpleObject implements Pushable {
     public int getLayer() {
         return 5;
     }
-
+// push generico com a adicao da verificacao de que se o proximo objeto tambem for uma palavra este nao pode ser empurrado
     @Override
     public boolean push(Direction direction) {
         Point2D nextPos = super.getPosition().plus(direction.asVector());
